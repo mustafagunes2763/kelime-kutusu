@@ -391,7 +391,7 @@ body.navon .wrap{padding-bottom:100px}
 <script type="module">
 const firebaseConfig={apiKey:"AIzaSyD6qa_2d6x9d670KUIGalp8iiJHkBFup18",authDomain:"kelimecim-59671.firebaseapp.com",projectId:"kelimecim-59671",storageBucket:"kelimecim-59671.firebasestorage.app",messagingSenderId:"687418566304",appId:"1:687418566304:web:06cd6c3ddb35a4bac00bc5"};
 {
-const APP_VERSION='16';
+const APP_VERSION='17';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -413,12 +413,12 @@ const POS_HELP={
   'zarf':"Zarf: fiili ya da cümleyi niteler. Çoğu -ly ile biter: quietly, eventually. Genelde cümlenin başında ya da sonunda durur.",
   'kalıp':"Kalıp: kelime kelime değil, bütün olarak öğrenilir. Olduğu gibi kullan, içini değiştirme."
 };
-const SRCS=['Dizi/film','Oyun','Kitap','Basketbol','Video','Okul','Diğer'];let src='Dizi/film';
+const SRCS=['Dizi/film','Oyun','Müzik','Kitap','Basketbol','Video','Okul','Diğer'];let src='Dizi/film';
 const KINDS=['Kelime','Cümle','Soru'];let kind='Kelime',clearArmed=false;
 const FBK=['Hata','İstek','Fikir'];let fbKind='Hata',fbArmed=false;
 const ST=[['all','Tümü'],['n','Yeni'],['l','Öğreniliyor'],['k','Oturdu']];let stF='all';
 const S={sent:[],videos:[],feedback:[],packs:[],packsDone:[],inbox:[],cards:[],prog:{},sessions:[],note:null,settings:{newPerDay:10,sentGoal:3},deck:'Tümü',ready:false};
-let db=null,Q=[],cur=null,cm='flip',sess=null,view='home',seg='out';
+let db=null,Q=[],cur=null,curT='r',curItem=null,cm='flip',sess=null,view='home',seg='out';
 let mode='mix';try{mode=localStorage.getItem('kk-mode')||'mix'}catch(e){}
 const chains={};
 
@@ -469,10 +469,26 @@ const stateOf=c=>{const p=S.prog[c.id];return !p?'n':p.ivl>=21?'k':'l'};
 const inDeck=c=>S.deck==='Tümü'||c.deck===S.deck;
 const perDay=()=>+S.settings.newPerDay||10;
 const sentGoal=()=>+S.settings.sentGoal||3;
-function dueCards(){const e=eod();return S.cards.filter(c=>inDeck(c)&&S.prog[c.id]&&(S.prog[c.id].due||0)<=e).sort((a,b)=>S.prog[a.id].due-S.prog[b.id].due)}
-function newCards(){
-  const t=dstr(),seenToday=Object.values(S.prog).filter(p=>p.seen===t).length;
-  return S.cards.filter(c=>inDeck(c)&&!S.prog[c.id]).slice(0,Math.max(0,perDay()-seenToday));
+/* İki ayrı takip: r = tanıma (İngilizce → Türkçe: Kart, Dinleme), p = üretme (Türkçe → İngilizce: Ters, Yazarak, Boşluk).
+   Üretme takibi, kelime tanımada en az bir kez bilindikten sonra (ve ilk görüldüğü gün değil) başlar. */
+const PK=(id,t)=>t==='p'?id+'~p':id;
+const isP=k=>k.endsWith('~p');
+const R_MODES=['flip','listen'],P_MODES=['rev','type','cloze'];
+const tracksFor=m=>m==='mix'?['r','p']:(R_MODES.includes(m)?['r']:['p']);
+const unlocked=c=>{const r=S.prog[c.id];return !!r&&(r.reps||0)>=1&&r.seen!==dstr()};
+function dueItems(){
+  const e=eod(),tr=tracksFor(mode),out=[];
+  for(const c of S.cards){if(!inDeck(c))continue;
+    for(const t of tr){const p=S.prog[PK(c.id,t)];if(p&&(p.due||0)<=e)out.push({c,t,due:p.due||0})}}
+  return out.sort((a,b)=>a.due-b.due);
+}
+function newItems(){
+  const today=dstr(),tr=tracksFor(mode);let sr=0,sp=0;
+  for(const [k,p] of Object.entries(S.prog))if(p.seen===today){if(isP(k))sp++;else sr++}
+  const out=[];
+  if(tr.includes('r'))out.push(...S.cards.filter(c=>inDeck(c)&&!S.prog[c.id]).slice(0,Math.max(0,perDay()-sr)).map(c=>({c,t:'r'})));
+  if(tr.includes('p'))out.push(...S.cards.filter(c=>inDeck(c)&&!S.prog[c.id+'~p']&&unlocked(c)).slice(0,Math.max(0,Math.ceil(perDay()/2)-sp)).map(c=>({c,t:'p'})));
+  return out;
 }
 function streak(){
   const days=new Set(S.sessions.map(s=>s.date));let n=0;const d=new Date();
@@ -500,11 +516,12 @@ const spk=(w,sm)=>canSpeak()?`<button class="spk${sm?' sm':''}" data-say="${w}" 
 function highlight(c){const ex=esc(c.ex||''),k=keyOf(c);if(!k)return ex;return ex.replace(new RegExp('('+reEsc(esc(k))+')','i'),'<mark>$1</mark>')}
 function blanked(c){const m=clozeMatch(c);if(!m)return esc(c.ex);return esc(c.ex.slice(0,m.index))+'<span class="blank">'+'&nbsp;'.repeat(Math.max(6,m[0].length+2))+'</span>'+esc(c.ex.slice(m.index+m[0].length))}
 const form=()=>`<form class="ans" id="ansForm" autocomplete="off"><input id="ans" type="text" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="done" aria-label="Cevabın"><button type="submit">Kontrol</button></form><button class="skip" id="skipBtn" type="button">Bilmiyorum, göster</button>`;
-function pickMode(c){
-  const ok={flip:1,rev:1,type:1,cloze:!!clozeMatch(c),listen:canSpeak()};
-  if(mode==='mix'){const opts=Object.keys(ok).filter(k=>ok[k]);return opts[Math.floor(Math.random()*opts.length)]}
-  if(ok[mode])return mode;
-  return mode==='cloze'?'type':'flip';
+function pickMode(c,t){
+  const ok={flip:1,listen:canSpeak(),rev:1,type:1,cloze:!!clozeMatch(c)};
+  const pool=(t==='p'?P_MODES:R_MODES).filter(k=>ok[k]);
+  if(mode==='mix')return pool[Math.floor(Math.random()*pool.length)];
+  if(pool.includes(mode))return mode;
+  return t==='p'?'type':'flip';
 }
 function frontHTML(c,m){
   if(m==='flip')return `<div class="word-row"><h2 class="word">${esc(c.en)}</h2>${spk('w')}</div>${c.ex?`<p class="ex">${highlight(c)}${spk('ex',1)}</p>`:''}`;
@@ -541,7 +558,7 @@ function render(){
   ({home:renderHome,list:renderList,hist:renderHist,vids:renderVids,claude:renderClaude,set:renderSet,sent:renderSent})[view]?.();
 }
 function renderHome(){
-  const due=dueCards().length,nw=newCards().length;
+  const due=dueItems().length,nw=newItems().length;
   const seenN=S.cards.filter(c=>inDeck(c)&&S.prog[c.id]).length;$('seenCount').textContent=`(${seenN})`;$('practiceBtn').disabled=!seenN;
   $('nDue').textContent=due;$('nNew').textContent=nw;
   const go=$('goLabel');
@@ -649,22 +666,23 @@ function openSent(){sWord=null;sSkip=new Set();show('sent');setTimeout(()=>$('sT
 /* --- çalışma --- */
 function start(){
   if(!S.ready)return;
-  Q=[...dueCards(),...newCards()];
+  Q=[...dueItems(),...newItems()];
   if(!Q.length)return;
   sess={start:Date.now(),ans:[0,0,0,0],seen:new Set(),wrong:new Set(),newCount:0,done:0};
   show('study');next();
 }
 function startPractice(){
   if(!S.ready)return;
-  const list=S.cards.filter(c=>inDeck(c)&&S.prog[c.id]);if(!list.length)return;
+  const tr=tracksFor(mode);
+  const list=S.cards.filter(c=>inDeck(c)&&S.prog[c.id]).map(c=>({c,t:tr[Math.floor(Math.random()*tr.length)]}));if(!list.length)return;
   for(let i=list.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[list[i],list[j]]=[list[j],list[i]]}
   Q=list;sess={start:Date.now(),ans:[0,0,0,0],seen:new Set(),wrong:new Set(),newCount:0,done:0,practice:true};
   show('study');next();
 }
 function next(){
   if(!Q.length){finish();return}
-  cur=Q[0];cm=pickMode(cur);
-  $('cDeck').textContent=cur.deck||'';$('cNew').hidden=!!S.prog[cur.id];
+  curItem=Q[0];cur=curItem.c;curT=curItem.t;cm=pickMode(cur,curT);
+  $('cDeck').textContent=cur.deck||'';$('cNew').hidden=!!S.prog[PK(cur.id,curT)];
   $('cPos').hidden=!cur.pos;$('cPos').textContent=cur.pos||'';$('cPos').setAttribute('aria-expanded','false');$('posHelp').hidden=true;$('posHelp').textContent=POS_HELP[cur.pos]||'';$('cMode').textContent=(sess.practice?'serbest · ':'')+MODE_LBL[cm];
   $('front').innerHTML=frontHTML(cur,cm);$('back').innerHTML='';$('back').hidden=true;
   $('rate').hidden=true;$('rate').querySelectorAll('button').forEach(b=>b.classList.remove('sug'));
@@ -679,26 +697,26 @@ function reveal(res){
   $('back').innerHTML=backHTML(cur,cm,res);$('back').hidden=false;$('showBtn').hidden=true;$('rate').hidden=false;
   const f=$('ansForm');if(f)f.querySelectorAll('input,button').forEach(x=>{x.disabled=true});
   const sk=$('skipBtn');if(sk)sk.hidden=true;
-  for(const b of $('rate').querySelectorAll('button')){const r=+b.dataset.r;b.querySelector('small').textContent=sess&&sess.practice?(r===0?'tekrara ekle':'aynı kalır'):fmtIvl(schedule(S.prog[cur.id],r).ivl);b.classList.toggle('sug',!!res&&res.r===r)}
+  for(const b of $('rate').querySelectorAll('button')){const r=+b.dataset.r;b.querySelector('small').textContent=sess&&sess.practice?(r===0?'tekrara ekle':'aynı kalır'):fmtIvl(schedule(S.prog[PK(cur.id,curT)],r).ivl);b.classList.toggle('sug',!!res&&res.r===r)}
 }
 const pendingSaves=[];
 function flushSaves(){while(pendingSaves.length){const [p,d]=pendingSaves.shift();save(p,d)}}
 function save(path,data){
   if(!db){pendingSaves.push([path,data]);return Promise.resolve()}
-  const p=(chains[path]||Promise.resolve()).then(()=>db.doc(path).set(data)).catch(e=>{status('Kaydedilemedi ('+(e&&e.code||'hata')+'). Bağlantını kontrol et.')});
-  chains[path]=p;return p;
+  const p=db.doc(path).set(data).catch(e=>{status('Kaydedilemedi ('+(e&&e.code||'hata')+'). Bağlantını kontrol et.')});
+  return Promise.race([p,new Promise(r=>setTimeout(r,1200))]);
 }
 function rate(r){
   if(!cur||$('back').hidden)return;
-  const prev=S.prog[cur.id];
+  const key=PK(cur.id,curT),prev=S.prog[key];
   if(!sess.practice||r===0){
     const p=schedule(prev,r);
-    p.seen=prev&&prev.seen?prev.seen:dstr();if(!prev)sess.newCount++;
-    S.prog={...S.prog,[cur.id]:p};save('progress/'+cur.id,p);
+    p.seen=prev&&prev.seen?prev.seen:dstr();if(!prev&&curT==='r')sess.newCount++;
+    S.prog={...S.prog,[key]:p};save('progress/'+key,p);
   }
   sess.ans[r]++;sess.seen.add(cur.en);
   Q.shift();
-  if(r===0){sess.wrong.add(cur.en);Q.splice(Math.min(3,Q.length),0,cur)}else sess.done++;
+  if(r===0){sess.wrong.add(cur.en);Q.splice(Math.min(3,Q.length),0,curItem)}else sess.done++;
   next();
 }
 function record(){
@@ -733,6 +751,7 @@ function report(){
   const L=['RAPOR',`Toplam ${S.cards.length} kelime · yeni ${c.n} · öğreniliyor ${c.l} · oturdu ${c.k} · seri ${streak()} gün · günde ${perDay()} yeni`];
   const rec=S.sessions.slice(0,7);
   if(rec.length){L.push('Son çalışmalar:');rec.forEach(s=>L.push(`- ${s.date}: ${s.cards} kart (${s.newCount} yeni, ${s.mode||'flip'}${s.practice?', serbest':''}, ${s.minutes} dk) · bildim ${s.good}, kolay ${s.easy}, zor ${s.hard}, bilmedim ${s.again}`+((s.wrong||[]).length?` · zorlandıkların: ${s.wrong.join(', ')}`:'')))}
+  const pk=Object.keys(S.prog).filter(isP);if(pk.length)L.push(`Üretme takibi (TR → EN): ${pk.length} kart · bugün tekrar: ${pk.filter(k=>(S.prog[k].due||0)<=eod()).length}`);
   const hard=S.cards.filter(x=>(S.prog[x.id]||{}).lapses>=2).map(x=>x.en);
   if(hard.length)L.push('En çok unuttukların: '+hard.join(', '));
   L.push('Desteler: '+[...new Set(S.cards.map(x=>x.deck))].join(', ')+' · son kart sırası: '+Math.max(0,...S.cards.map(x=>+x.n||0)));
@@ -784,9 +803,9 @@ $('card').addEventListener('click',e=>{
 });
 document.addEventListener('submit',e=>{
   if(e.target.id==='fbForm'){e.preventDefault();const ta=$('fbText');const t=ta.value.trim().slice(0,1000);if(!t||!db)return;
-    const ts=Date.now();db.collection('feedback').doc('f'+ts).set({text:t,kind:fbKind,ts,ver:APP_VERSION,ua:navigator.userAgent.slice(0,160)}).then(()=>{ta.value='';$('fbMsg').textContent='Not kaydedildi.'},er=>{$('fbMsg').textContent='Kaydedilemedi ('+(er&&er.code||'hata')+').'});return}
+    const ts=Date.now();ta.value='';$('fbMsg').textContent='Not kaydedildi.';db.collection('feedback').doc('f'+ts).set({text:t,kind:fbKind,ts,ver:APP_VERSION,ua:navigator.userAgent.slice(0,160)}).catch(er=>{ta.value=t;$('fbMsg').textContent='Kaydedilemedi ('+(er&&er.code||'hata')+').'});return}
   if(e.target.id==='addForm'){e.preventDefault();const inp=$('addText');const t=inp.value.trim().slice(0,300);if(!t||!db)return;
-    const ts=Date.now();db.collection('inbox').doc('i'+ts).set({text:t,kind,src,ts}).then(()=>{inp.value='';inp.focus()},er=>status('Eklenemedi ('+(er&&er.code||'hata')+').'));return}
+    const ts=Date.now();inp.value='';inp.focus();db.collection('inbox').doc('i'+ts).set({text:t,kind,src,ts}).catch(er=>{inp.value=t;status('Eklenemedi ('+(er&&er.code||'hata')+').')});return}
   if(e.target.id!=='ansForm')return;e.preventDefault();
   const v=$('ans').value;if(!v.trim()||!cur)return;
   const right=rightAnswer();const list=cm==='cloze'?[right,...(cur.alt||[])]:[cur.en,cur.hl,...(cur.alt||[])];
@@ -806,7 +825,7 @@ $('packList').addEventListener('click',async e=>{
     const t=await (await fetch(p.file,{cache:'no-store'})).text();
     if(!FB)throw new Error('Bağlantı henüz hazır değil, birkaç saniye sonra tekrar dene.');
     const n=await FB.importJSON(t);
-    await db.doc('meta/packs').set({ids:[...new Set([...S.packsDone,p.id])]});
+    db.doc('meta/packs').set({ids:[...new Set([...S.packsDone,p.id])]}).catch(()=>{});S.packsDone=[...new Set([...S.packsDone,p.id])];
     $('packMsg').textContent=S.lastPatch?`${p.title}: ${S.lastPatch} karta kelime türü eklendi.`:`${p.title}: ${n} kelime eklendi.`;
   }catch(x){b.disabled=false;b.textContent='Ekle';$('packMsg').textContent='Eklenemedi: '+(x.message||x.code||'hata')}
 });
@@ -827,7 +846,7 @@ $('clearAll').addEventListener('click',async()=>{
   const b=$('clearAll');
   if(!clearArmed){clearArmed=true;b.textContent='Emin misin? Silmek için tekrar dokun';setTimeout(()=>{clearArmed=false;b.textContent="Claude'a gönderdim, listeyi temizle"},4000);return}
   clearArmed=false;b.disabled=true;
-  for(const i of S.inbox.slice()){try{await db.doc('inbox/'+i.id).delete()}catch(x){}}
+  for(const i of S.inbox.slice())db.doc('inbox/'+i.id).delete().catch(()=>{});
   b.disabled=false;b.textContent="Claude'a gönderdim, listeyi temizle";$('copyAllMsg').textContent='Liste temizlendi. Cümlelerin düzeltme gelene kadar bekler.';
 });
 $('impBtn').addEventListener('click',async()=>{
@@ -856,7 +875,7 @@ $('fbClear').addEventListener('click',async()=>{
   const b=$('fbClear');
   if(!fbArmed){fbArmed=true;b.textContent='Emin misin? Silmek için tekrar dokun';setTimeout(()=>{fbArmed=false;b.textContent="Claude'a gönderdim, notları temizle"},4000);return}
   fbArmed=false;b.disabled=true;
-  for(const f of S.feedback.slice()){try{await db.doc('feedback/'+f.id).delete()}catch(x){}}
+  for(const f of S.feedback.slice())db.doc('feedback/'+f.id).delete().catch(()=>{});
   b.disabled=false;b.textContent="Claude'a gönderdim, notları temizle";$('fbMsg').textContent='Notlar temizlendi.';
 });
 $('setPer').addEventListener('change',()=>{const n=+$('setPer').value;if(!db||n===perDay())return;S.settings={...S.settings,newPerDay:n};save('meta/settings',{...S.settings})});
@@ -985,7 +1004,7 @@ async function makeFB(){
         S.lastVideo={id:vid,title,added:fresh.length,merged:!!old};
       }
     }
-    await b.commit();return n;
+    await Promise.race([b.commit(),new Promise(r=>setTimeout(r,1500))]);return n;
   }
   async function restore(o){
     const ops=[];const put=(path,data)=>ops.push([path,clean(data)]);
@@ -995,7 +1014,7 @@ async function makeFB(){
     for(const [col,arr] of [['inbox',o.inbox],['feedback',o.feedback],['videos',o.videos],['sentences',o.sentences]])(arr||[]).forEach(x=>{const {id,...r}=x;if(id)put(col+'/'+id,r)});
     if(o.settings)put('meta/settings',o.settings);if(o.note)put('meta/note',o.note);if(o.packsDone)put('meta/packs',{ids:o.packsDone});
     put('meta/seeded',{ts:Date.now()});
-    for(let i=0;i<ops.length;i+=400){const b=writeBatch(fs);ops.slice(i,i+400).forEach(([p,d])=>b.set(doc(fs,P(p)),d));await b.commit()}
+    for(let i=0;i<ops.length;i+=400){const b=writeBatch(fs);ops.slice(i,i+400).forEach(([p,d])=>b.set(doc(fs,P(p)),d));await Promise.race([b.commit(),new Promise(r=>setTimeout(r,3000))])}
     return ops.length;
   }
   function start(){
@@ -1083,7 +1102,7 @@ $('wadd').addEventListener('click',()=>{
   if(!selWord||!db||!curVid)return;const line=curVid.lines[Math.max(0,curLine)];
   const sentence=($('lines').querySelector('.len span.sel')?.closest('.len')?.textContent)||(line&&line.en)||'';
   const ts=Date.now();$('wadd').disabled=true;
-  db.collection('inbox').doc('i'+ts).set({text:`${selWord} — "${sentence}"`.slice(0,300),kind:'Kelime',src:'Video: '+(curVid.title||'').slice(0,40),ts}).then(()=>{$('wadd').textContent='Eklendi ✓'},()=>{$('wadd').disabled=false});
+  db.collection('inbox').doc('i'+ts).set({text:`${selWord} — "${sentence}"`.slice(0,300),kind:'Kelime',src:'Video: '+(curVid.title||'').slice(0,40),ts}).catch(()=>{$('wadd').disabled=false;$('wadd').textContent='Ekle'});$('wadd').textContent='Eklendi ✓';
 });
 
 /* --- tema --- */
