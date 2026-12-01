@@ -1,0 +1,231 @@
+{
+"cards": [
+{
+"id": "sa1",
+"n": 311,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "hood",
+"tr": "mahalle (argo)",
+"ex": "I grew up in this hood, and I know every street.",
+"exTr": "Bu mahallede büyüdüm, her sokağını bilirim.",
+"note": "neighborhood'un kısaltması. Gayriresmî."
+},
+{
+"id": "sa2",
+"n": 312,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "homie",
+"tr": "kanka, mahalleden arkadaş (argo)",
+"ex": "What's up, homie? Long time no see!",
+"exTr": "Naber kanka? Görüşmeyeli uzun zaman oldu!",
+"note": "Long time no see = Görüşmeyeli uzun zaman oldu."
+},
+{
+"id": "sa3",
+"n": 313,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "hometown",
+"tr": "memleket, doğduğu şehir",
+"ex": "He came back to his hometown after five years.",
+"exTr": "Beş yıl sonra memleketine döndü."
+},
+{
+"id": "sa4",
+"n": 314,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "turf",
+"tr": "(çeteye ait) bölge, mıntıka",
+"ex": "This street is our turf. Stay out!",
+"exTr": "Bu sokak bizim bölgemiz. Uzak dur!",
+"note": "Sporda: çim saha."
+},
+{
+"id": "sa5",
+"n": 315,
+"deck": "GTA San Andreas",
+"pos": "sıfat",
+"en": "rival",
+"tr": "rakip",
+"ex": "A rival gang took over the park.",
+"exTr": "Rakip bir çete parkı ele geçirdi.",
+"hl": "rival",
+"note": "İsim olarak da kullanılır: He is my biggest rival."
+},
+{
+"id": "sa6",
+"n": 316,
+"deck": "GTA San Andreas",
+"pos": "phrasal verb",
+"en": "to take over",
+"tr": "ele geçirmek; (işi) devralmak",
+"ex": "They took over the whole neighborhood in one night.",
+"exTr": "Bir gecede bütün mahalleyi ele geçirdiler.",
+"hl": "took over"
+},
+{
+"id": "sa7",
+"n": 317,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "respect",
+"tr": "saygı",
+"ex": "You have to earn respect in this town.",
+"exTr": "Bu şehirde saygıyı hak ederek kazanman gerekir.",
+"note": "to respect = saygı duymak (fiil)"
+},
+{
+"id": "sa8",
+"n": 318,
+"deck": "GTA San Andreas",
+"pos": "fiil",
+"en": "to earn",
+"tr": "(çalışarak, hak ederek) kazanmak",
+"ex": "If you want respect, you have to earn it.",
+"exTr": "Saygı istiyorsan onu hak etmen gerekir.",
+"hl": "earn",
+"note": "win = (yarış, maç) kazanmak; earn = emekle kazanmak: earn money, earn respect."
+},
+{
+"id": "sa9",
+"n": 319,
+"deck": "GTA San Andreas",
+"pos": "fiil",
+"en": "to betray",
+"tr": "ihanet etmek, sırtından vurmak",
+"ex": "He betrayed his friends for money.",
+"exTr": "Para için arkadaşlarına ihanet etti.",
+"hl": "betrayed",
+"note": "betrayal = ihanet"
+},
+{
+"id": "sa10",
+"n": 320,
+"deck": "GTA San Andreas",
+"pos": "sıfat",
+"en": "crooked",
+"tr": "yozlaşmış, rüşvetçi; eğri",
+"ex": "Watch out for those cops. They're crooked.",
+"exTr": "O polislere dikkat et. Rüşvetçiler.",
+"note": "Gerçek anlamı: eğri, çarpık. Okunuşu: 'kruk-id'."
+},
+{
+"id": "sa11",
+"n": 321,
+"deck": "GTA San Andreas",
+"pos": "fiil",
+"en": "to frame",
+"tr": "(suçu) birinin üstüne atmak, tuzağa düşürmek",
+"ex": "They framed him for a crime he didn't commit.",
+"exTr": "İşlemediği bir suçu onun üstüne attılar.",
+"hl": "framed",
+"note": "frame = çerçeve (isim)"
+},
+{
+"id": "sa12",
+"n": 322,
+"deck": "GTA San Andreas",
+"pos": "fiil",
+"en": "to cruise",
+"tr": "(arabayla) yavaşça gezinmek, tur atmak",
+"ex": "We spent the evening cruising around the city.",
+"exTr": "Akşamı şehirde arabayla tur atarak geçirdik.",
+"hl": "cruising"
+},
+{
+"id": "sa13",
+"n": 323,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "lowrider",
+"tr": "basık süspansiyonlu, zıplayan araba",
+"ex": "His lowrider can jump when he presses a button.",
+"exTr": "Onun basık arabası bir tuşa basınca zıplayabiliyor."
+},
+{
+"id": "sa14",
+"n": 324,
+"deck": "GTA San Andreas",
+"pos": "fiil",
+"en": "to tag",
+"tr": "(duvara) imza, grafiti yapmak",
+"ex": "The gang used spray paint to tag the walls.",
+"exTr": "Çete duvarlara sprey boyayla imza attı.",
+"hl": "tag",
+"note": "Sosyal medyada: birini etiketlemek."
+},
+{
+"id": "sa15",
+"n": 325,
+"deck": "GTA San Andreas",
+"pos": "phrasal verb",
+"en": "to work out",
+"tr": "spor yapmak; yoluna girmek",
+"ex": "I work out at the gym every day.",
+"exTr": "Her gün spor salonunda antrenman yapıyorum.",
+"hl": "work out",
+"note": "Everything will work out. = Her şey yoluna girecek."
+},
+{
+"id": "sa16",
+"n": 326,
+"deck": "GTA San Andreas",
+"pos": "fiil",
+"en": "to recruit",
+"tr": "(ekibe) adam toplamak, almak",
+"ex": "You can recruit more members for your gang.",
+"exTr": "Çetene daha fazla üye alabilirsin.",
+"hl": "recruit",
+"note": "Okul ya da kulüp için de kullanılır."
+},
+{
+"id": "sa17",
+"n": 327,
+"deck": "GTA San Andreas",
+"pos": "kalıp",
+"en": "Let's roll!",
+"tr": "Hadi gidelim! / Hadi başlayalım!",
+"ex": "Everyone in the car. Let's roll!",
+"exTr": "Herkes arabaya. Hadi gidelim!",
+"hl": "Let's roll"
+},
+{
+"id": "sa18",
+"n": 328,
+"deck": "GTA San Andreas",
+"pos": "sıfat",
+"en": "wasted",
+"tr": "(oyunda) öldün, işin bitti; (argo) körkütük sarhoş",
+"ex": "When your health runs out, the screen says 'Wasted'.",
+"exTr": "Canın bitince ekranda 'Wasted' yazar.",
+"note": "Günlük argoda 'çok sarhoş' anlamına gelir. waste = boşa harcamak."
+},
+{
+"id": "sa19",
+"n": 329,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "OG",
+"tr": "eski toprak, en baştan beri olan (argo)",
+"ex": "He's an OG. He's been in the neighborhood for 20 years.",
+"exTr": "O bir eski toprak. 20 yıldır bu mahallede.",
+"note": "Original Gangster'ın kısaltması. Gençler övgü olarak da kullanır: the OG version = orijinal sürüm."
+},
+{
+"id": "sa20",
+"n": 330,
+"deck": "GTA San Andreas",
+"pos": "phrasal verb",
+"en": "to back off",
+"tr": "geri çekilmek, uzak durmak",
+"ex": "Back off! This is none of your business.",
+"exTr": "Geri çekil! Bu seni ilgilendirmez.",
+"hl": "Back off",
+"note": "none of your business = seni ilgilendirmez"
+}
+],
+"note": "GTA San Andreas destesi açıldı: hood, homie, turf, to earn respect… Bu oyundan göndereceğin yeni kelimeler de bu desteye gelecek."
+}

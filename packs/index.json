@@ -1,5 +1,12 @@
 [
  {
+  "id": "gta-sa",
+  "title": "GTA San Andreas",
+  "desc": "Mahalle, çete ve sokak dili: hood, homie, turf, respect…",
+  "file": "packs/gta-sa.json",
+  "count": 20
+ },
+ {
   "id": "turler",
   "title": "Kelime türleri (güncelleme)",
   "desc": "Mevcut kartlarına isim / fiil / sıfat etiketi ekler",
