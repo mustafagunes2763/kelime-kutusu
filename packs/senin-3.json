@@ -1,0 +1,128 @@
+{
+"cards": [
+{
+"id": "s3-1",
+"n": 333,
+"deck": "Müzik",
+"pos": "zarf",
+"en": "surely",
+"tr": "kesinlikle, elbette; herhalde (şaşkınlıkla)",
+"ex": "Surely you've heard this song before?",
+"exTr": "Bu şarkıyı daha önce duymuşsundur herhalde?",
+"note": "Soru cümlesinde şaşkınlık katar: Surely you're joking! = Şaka yapıyorsun herhalde!"
+},
+{
+"id": "s3-2",
+"n": 334,
+"deck": "Müzik",
+"pos": "sıfat",
+"en": "heavenly",
+"tr": "cennet gibi, muhteşem",
+"ex": "Her voice sounds heavenly.",
+"exTr": "Sesi cennet gibi geliyor kulağa.",
+"note": "heaven = cennet (isim)"
+},
+{
+"id": "s3-3",
+"n": 335,
+"deck": "Müzik",
+"pos": "zarf",
+"en": "dearly",
+"tr": "çok, içtenlikle; ağır bedelle",
+"ex": "I miss my grandmother dearly.",
+"exTr": "Anneannemi çok özlüyorum.",
+"note": "pay dearly = ağır bedel ödemek"
+},
+{
+"id": "s3-4",
+"n": 336,
+"deck": "Müzik",
+"pos": "sıfat",
+"en": "frozen",
+"tr": "donmuş",
+"ex": "The lake was frozen, so we walked on it.",
+"exTr": "Göl donmuştu, o yüzden üstünde yürüdük.",
+"note": "freeze – froze – frozen (düzensiz fiil)"
+},
+{
+"id": "s3-5",
+"n": 337,
+"deck": "Müzik",
+"pos": "fiil",
+"en": "to suffocate",
+"tr": "(havasızlıktan) boğulmak; bunalmak",
+"ex": "The room was so hot that I felt suffocated.",
+"exTr": "Oda o kadar sıcaktı ki boğulacak gibi oldum.",
+"hl": "suffocated",
+"note": "drown = suda boğulmak. suffocate = havasızlıktan boğulmak; mecazen bunalmak."
+},
+{
+"id": "s3-6",
+"n": 338,
+"deck": "Müzik",
+"pos": "isim",
+"en": "emotion",
+"tr": "duygu",
+"ex": "He sings with so much emotion.",
+"exTr": "O kadar duyguyla şarkı söylüyor ki.",
+"note": "emotional = duygusal"
+},
+{
+"id": "s3-7",
+"n": 339,
+"deck": "Müzik",
+"pos": "sıfat",
+"en": "damned",
+"tr": "lanetli; (kaba vurgu) lanet olası",
+"ex": "In the story, the ship was damned and nobody could escape.",
+"exTr": "Hikâyede gemi lanetliydi ve kimse kaçamıyordu.",
+"note": "Kaba vurgu olarak: this damned phone = şu lanet olası telefon. Seviye: HAFİF küfür."
+},
+{
+"id": "s3-8",
+"n": 340,
+"deck": "Müzik",
+"pos": "sıfat",
+"en": "burnt out",
+"tr": "tükenmiş, bitkin (aşırı yorgunluktan)",
+"ex": "After the exams, I was completely burnt out.",
+"exTr": "Sınavlardan sonra tamamen tükenmiştim.",
+"note": "Amerikan yazımı: burned out. burnout = tükenmişlik."
+},
+{
+"id": "s3-9",
+"n": 341,
+"deck": "Müzik",
+"pos": "kalıp",
+"en": "to take it all away",
+"tr": "hepsini alıp götürmek",
+"ex": "The storm came and took it all away.",
+"exTr": "Fırtına geldi ve hepsini alıp götürdü.",
+"hl": "took it all away",
+"note": "Şarkılarda çoğu zaman duygusal anlamda: acıyı ya da mutluluğu alıp götürmek."
+},
+{
+"id": "s3-10",
+"n": 342,
+"deck": "Müzik",
+"pos": "kalıp",
+"en": "Go easy (on me).",
+"tr": "Yavaş ol, sakin ol / Bana yüklenme.",
+"ex": "Go easy on him. It's his first day.",
+"exTr": "Ona yüklenme. Bugün ilk günü.",
+"hl": "Go easy",
+"note": "go easy now = sakin ol şimdi, yavaş"
+},
+{
+"id": "s3-11",
+"n": 343,
+"deck": "Basketbol",
+"pos": "isim",
+"en": "alley-oop",
+"tr": "alley-oop (havada yakalanıp smaçla bitirilen pas)",
+"ex": "He threw an alley-oop, and his teammate finished it with a dunk.",
+"exTr": "Havaya pas attı, takım arkadaşı da smaçla bitirdi."
+}
+],
+"note": "Senin listen #3: şarkılardan gelen kelimeler (surely, heavenly, burnt out…) yeni 'Müzik' destesinde. alley-oop Basketbol'a, drug ve yapping GTA San Andreas'a eklendi."
+}

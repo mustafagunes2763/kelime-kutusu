@@ -225,6 +225,29 @@
 "exTr": "Geri çekil! Bu seni ilgilendirmez.",
 "hl": "Back off",
 "note": "none of your business = seni ilgilendirmez"
+},
+{
+"id": "sa21",
+"n": 331,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "drug",
+"tr": "uyuşturucu; ilaç",
+"ex": "The police found drugs in the car.",
+"exTr": "Polis arabada uyuşturucu buldu.",
+"note": "İlaç anlamı da var. drugstore = eczane (Amerikan). drug dealer = uyuşturucu satıcısı."
+},
+{
+"id": "sa22",
+"n": 332,
+"deck": "GTA San Andreas",
+"pos": "fiil",
+"en": "to yap",
+"hl": "yapping",
+"tr": "boş boş konuşmak, çene çalmak (argo)",
+"ex": "Stop yapping and get in the car!",
+"exTr": "Çeneni kapat da arabaya bin!",
+"note": "Küçük köpekler için: kesik kesik havlamak. Gençler arasında: gevezelik."
 }
 ],
 "note": "GTA San Andreas destesi açıldı: hood, homie, turf, to earn respect… Bu oyundan göndereceğin yeni kelimeler de bu desteye gelecek."
