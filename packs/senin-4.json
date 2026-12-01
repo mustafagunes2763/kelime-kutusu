@@ -1,0 +1,185 @@
+{
+"cards": [
+{
+"id": "s4-1",
+"n": 344,
+"deck": "GTA San Andreas",
+"pos": "kalıp",
+"en": "Here we go again.",
+"tr": "Al işte, yine başlıyoruz. (yine aynı dert)",
+"ex": "My phone died in the middle of the game. Here we go again.",
+"exTr": "Telefonum oyunun ortasında kapandı. Al işte, yine başlıyoruz.",
+"hl": "Here we go again",
+"note": "GTA San Andreas'ın en ünlü açılış repliklerinden; internette meme oldu. Bıkkınlıkla söylenir."
+},
+{
+"id": "s4-2",
+"n": 345,
+"deck": "Oyun",
+"pos": "phrasal verb",
+"en": "to check out (bakmak)",
+"tr": "göz atmak, incelemek",
+"ex": "Check out my new car! It's so fast.",
+"exTr": "Yeni arabama bir bak! Çok hızlı.",
+"hl": "Check out",
+"note": "Diğer anlamı: otelden çıkış yapmak (Seyahat destesinde)."
+},
+{
+"id": "s4-3",
+"n": 346,
+"deck": "Oyun",
+"pos": "fiil",
+"en": "to crouch",
+"tr": "çömelmek, eğilmek",
+"ex": "He was crouching behind the car so nobody could see him.",
+"exTr": "Kimse görmesin diye arabanın arkasında çömelmişti.",
+"hl": "crouching",
+"note": "Oyunlarda: Crouch = Eğil tuşu."
+},
+{
+"id": "s4-4",
+"n": 347,
+"deck": "GTA San Andreas",
+"pos": "fiil",
+"en": "to represent",
+"tr": "temsil etmek; (argo) mahallesini/ekibini sahiplenmek",
+"ex": "He's always representing his neighborhood, wherever he goes.",
+"exTr": "Nereye giderse gitsin hep mahallesini temsil ediyor.",
+"hl": "representing"
+},
+{
+"id": "s4-5",
+"n": 348,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "threads",
+"tr": "kıyafetler (argo)",
+"ex": "Nice threads, man! Where did you buy that jacket?",
+"exTr": "Güzel kıyafetler dostum! O ceketi nereden aldın?",
+"note": "thread'in asıl anlamı: iplik."
+},
+{
+"id": "s4-6",
+"n": 349,
+"deck": "GTA San Andreas",
+"pos": "kalıp",
+"en": "Wassup?",
+"tr": "Naber? (What's up?'ın sokak ağzı)",
+"ex": "Wassup, man? Haven't seen you in ages!",
+"exTr": "Naber dostum? Seni yıllardır görmedim!",
+"hl": "Wassup",
+"note": "Yazıda doğrusu: What's up?"
+},
+{
+"id": "s4-7",
+"n": 350,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "gunman",
+"tr": "silahlı adam, saldırgan",
+"ex": "A gunman was hiding on the roof.",
+"exTr": "Çatıda silahlı bir adam saklanıyordu."
+},
+{
+"id": "s4-8",
+"n": 351,
+"deck": "GTA San Andreas",
+"pos": "fiil",
+"en": "to trip (argo)",
+"tr": "saçmalamak, abartmak, kafayı yemek",
+"ex": "Calm down, you're trippin'! It's not a big deal.",
+"exTr": "Sakin ol, saçmalıyorsun! Büyütülecek bir şey değil.",
+"hl": "trippin'",
+"note": "trippin' = tripping. Asıl anlamı: tökezlemek."
+},
+{
+"id": "s4-9",
+"n": 352,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "fool",
+"tr": "aptal, salak (sokakta hitap olarak da)",
+"ex": "Don't be a fool. They're lying to you.",
+"exTr": "Aptal olma. Sana yalan söylüyorlar.",
+"note": "to fool someone = birini kandırmak. Seviye: HAFİF hakaret."
+},
+{
+"id": "s4-10",
+"n": 353,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "cholo",
+"tr": "(argo) Meksika kökenli sokak ya da çete kültüründen genç",
+"ex": "In the game, he dresses like a cholo from Los Santos.",
+"exTr": "Oyunda Los Santos'lu bir cholo gibi giyiniyor.",
+"note": "Bir etnik argo kelime, duruma göre aşağılayıcı olabilir. Seviye: ORTA. Anlaman yeterli, kullanma."
+},
+{
+"id": "s4-11",
+"n": 354,
+"deck": "GTA San Andreas",
+"pos": "kalıp",
+"en": "gimme",
+"tr": "bana ver (give me'nin konuşma hâli)",
+"ex": "Gimme the keys. I'll drive.",
+"exTr": "Anahtarları ver. Ben süreceğim.",
+"note": "gonna = going to, wanna = want to, gimme = give me. Yazıda kullanma."
+},
+{
+"id": "s4-12",
+"n": 355,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "set (argo)",
+"tr": "(çete argosu) bir çetenin mahalle grubu",
+"ex": "Which set are you from?",
+"exTr": "Hangi gruptansın?",
+"hl": "set",
+"note": "Genel anlamları: takım/set, ayarlamak (set the alarm), batmak (the sun sets)."
+},
+{
+"id": "s4-13",
+"n": 356,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "doorbell",
+"tr": "kapı zili",
+"ex": "Someone rang the doorbell at midnight.",
+"exTr": "Biri gece yarısı kapı zilini çaldı.",
+"note": "ring the doorbell = zili çalmak"
+},
+{
+"id": "s4-14",
+"n": 357,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "rhyme",
+"tr": "kafiye; (rap) mısra, sözler",
+"ex": "He wrote some new rhymes for his next song.",
+"exTr": "Bir sonraki şarkısı için yeni sözler yazdı.",
+"note": "to rhyme = kafiyeli olmak: 'cat' rhymes with 'hat'."
+},
+{
+"id": "s4-15",
+"n": 358,
+"deck": "GTA San Andreas",
+"pos": "isim",
+"en": "fare",
+"tr": "(taksi, otobüs) yol ücreti",
+"ex": "The taxi fare was twenty dollars.",
+"exTr": "Taksi ücreti yirmi dolardı.",
+"note": "Oyundaki taksi görevlerinde: fare = taksiye binen müşteri ya da ücret."
+},
+{
+"id": "s4-16",
+"n": 359,
+"deck": "GTA San Andreas",
+"pos": "sıfat",
+"en": "smug",
+"tr": "kendini beğenmiş, kibirli",
+"ex": "He had a smug smile after he won.",
+"exTr": "Kazandıktan sonra yüzünde kendini beğenmiş bir gülümseme vardı."
+}
+],
+"note": "Senin listen #4 geldi: San Andreas sokak dili (threads, trippin', wassup, gimme…). 'cholo' gibi argo kelimeleri anlaman yeterli, kullanma."
+}
