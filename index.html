@@ -392,7 +392,7 @@ body.navon .wrap{padding-bottom:100px}
 <script type="module">
 const firebaseConfig={apiKey:"AIzaSyD6qa_2d6x9d670KUIGalp8iiJHkBFup18",authDomain:"kelimecim-59671.firebaseapp.com",projectId:"kelimecim-59671",storageBucket:"kelimecim-59671.firebasestorage.app",messagingSenderId:"687418566304",appId:"1:687418566304:web:06cd6c3ddb35a4bac00bc5"};
 {
-const APP_VERSION='18';
+const APP_VERSION='19';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -483,12 +483,22 @@ function dueItems(){
     for(const t of tr){const p=S.prog[PK(c.id,t)];if(p&&(p.due||0)<=e)out.push({c,t,due:p.due||0})}}
   return out.sort((a,b)=>a.due-b.due);
 }
+/* yeni kartları destelerden sırayla (eşit) seç; başlangıç destesi her gün kayar */
+function fair(list,k){
+  if(k<=0)return [];
+  const g=new Map();for(const c of list){const d=c.deck||'Diğer';if(!g.has(d))g.set(d,[]);g.get(d).push(c)}
+  const ds=[...g.keys()].sort();if(!ds.length)return [];
+  const sh=Math.floor(Date.now()/864e5)%ds.length,order=ds.slice(sh).concat(ds.slice(0,sh));
+  const out=[];let i=0;
+  while(out.length<k&&order.some(d=>g.get(d).length)){const q=g.get(order[i++%order.length]);if(q.length)out.push(q.shift())}
+  return out;
+}
 function newItems(){
   const today=dstr(),tr=tracksFor(mode);let sr=0,sp=0;
   for(const [k,p] of Object.entries(S.prog))if(p.seen===today){if(isP(k))sp++;else sr++}
   const out=[];
-  if(tr.includes('r'))out.push(...S.cards.filter(c=>inDeck(c)&&!S.prog[c.id]).slice(0,Math.max(0,perDay()-sr)).map(c=>({c,t:'r'})));
-  if(tr.includes('p'))out.push(...S.cards.filter(c=>inDeck(c)&&!S.prog[c.id+'~p']&&unlocked(c)).slice(0,Math.max(0,Math.ceil(perDay()/2)-sp)).map(c=>({c,t:'p'})));
+  if(tr.includes('r'))out.push(...fair(S.cards.filter(c=>inDeck(c)&&!S.prog[c.id]),perDay()-sr).map(c=>({c,t:'r'})));
+  if(tr.includes('p'))out.push(...fair(S.cards.filter(c=>inDeck(c)&&!S.prog[c.id+'~p']&&unlocked(c)),Math.ceil(perDay()/2)-sp).map(c=>({c,t:'p'})));
   return out;
 }
 function streak(){
@@ -976,7 +986,7 @@ async function makeFB(){
     if(a<0||b<a)throw new Error('Kodda JSON bulunamadı. Kod bloğunun tamamını kopyaladığından emin ol.');
     s=s.slice(a,b+1);
     try{return JSON.parse(s)}catch(e){}
-    const fixed=s.replace(/[“”]/g,'"').replace(/,\s*([}\]])/g,'$1');
+    const fixed=s.replace(/[“”]/g,'"').replace(/,\s*null\s*:\s*null/g,'').replace(/,\s*([}\]])/g,'$1');
     try{return JSON.parse(fixed)}catch(e){throw new Error('Kod okunamadı: bir yerde virgül ya da tırnak hatası var. "Give me valid JSON only" diyerek tekrar iste.')}
   }
   const clean=o=>JSON.parse(JSON.stringify(o));
