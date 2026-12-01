@@ -333,6 +333,7 @@ body.navon .wrap{padding-bottom:100px}
       <input id="addText" type="text" placeholder="Kelime, cümle ya da soru" autocapitalize="none" spellcheck="false" enterkeyhint="done" aria-label="Kelime, cümle ya da soru">
       <p class="lbl">Nerede gördün?</p>
       <div class="chips" id="srcChips" role="group" aria-label="Nerede gördün"></div>
+      <div id="srcNew" hidden style="display:flex;gap:8px;margin:-6px 0 14px"><input id="srcNewText" type="text" maxlength="24" placeholder="Yeni kaynak, örn. RDR2" aria-label="Yeni kaynak adı" style="flex:1;margin:0"><button type="button" class="del" id="srcNewAdd" style="border-color:var(--ink);font-weight:600">Ekle</button></div>
       <button class="ghost" type="submit" style="width:100%">Listeye ekle</button>
     </form>
     <ul class="wlist" id="ilist" style="margin-top:10px"></ul>
@@ -391,7 +392,7 @@ body.navon .wrap{padding-bottom:100px}
 <script type="module">
 const firebaseConfig={apiKey:"AIzaSyD6qa_2d6x9d670KUIGalp8iiJHkBFup18",authDomain:"kelimecim-59671.firebaseapp.com",projectId:"kelimecim-59671",storageBucket:"kelimecim-59671.firebasestorage.app",messagingSenderId:"687418566304",appId:"1:687418566304:web:06cd6c3ddb35a4bac00bc5"};
 {
-const APP_VERSION='17';
+const APP_VERSION='18';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -413,7 +414,7 @@ const POS_HELP={
   'zarf':"Zarf: fiili ya da cümleyi niteler. Çoğu -ly ile biter: quietly, eventually. Genelde cümlenin başında ya da sonunda durur.",
   'kalıp':"Kalıp: kelime kelime değil, bütün olarak öğrenilir. Olduğu gibi kullan, içini değiştirme."
 };
-const SRCS=['Dizi/film','Oyun','Müzik','Kitap','Basketbol','Video','Okul','Diğer'];let src='Dizi/film';
+const SRCS=['Dizi/film','Oyun','GTA SA','Müzik','Kitap','Basketbol','Video','Okul','Diğer'];let src='Dizi/film';
 const KINDS=['Kelime','Cümle','Soru'];let kind='Kelime',clearArmed=false;
 const FBK=['Hata','İstek','Fikir'];let fbKind='Hata',fbArmed=false;
 const ST=[['all','Tümü'],['n','Yeni'],['l','Öğreniliyor'],['k','Oturdu']];let stF='all';
@@ -612,7 +613,8 @@ function renderClaude(){
   $('segOut').hidden=seg!=='out';$('segIn').hidden=seg!=='in';$('segFb').hidden=seg!=='fb';
   if(seg==='out'){
     $('kindChips').innerHTML=KINDS.map(s=>`<button type="button" class="chip" data-kind="${esc(s)}" aria-pressed="${s===kind}">${esc(s)}</button>`).join('');
-    $('srcChips').innerHTML=SRCS.map(s=>`<button type="button" class="chip" data-src="${esc(s)}" aria-pressed="${s===src}">${esc(s)}</button>`).join('');
+    const all=[...SRCS,...(S.settings.srcs||[]).filter(s=>!SRCS.includes(s))];
+    $('srcChips').innerHTML=all.map(s=>`<button type="button" class="chip" data-src="${esc(s)}" aria-pressed="${s===src}">${esc(s)}</button>`).join('')+'<button type="button" class="chip" data-srcnew="1">+ Yeni</button>';
     $('ilist').innerHTML=S.inbox.length?S.inbox.map(i=>`<li><div><span class="w" style="font-family:inherit;font-weight:600">${esc(i.text)}</span><span class="t">${esc(i.kind||'Kelime')} · ${esc(i.src||'')}</span></div><button class="del" data-del="${esc(i.id)}">Sil</button></li>`).join(''):'<li class="empty">Liste boş.</li>';
     const ps=pendingSent().length;$('pendSent').textContent=ps?`Ayrıca düzeltilmeyi bekleyen ${ps} cümlen var; onlar da kopyalanacak.`:'';
     $('copyAll').textContent=`Hepsini kopyala (${S.inbox.length+ps})`;$('clearAll').hidden=!S.inbox.length;
@@ -839,7 +841,14 @@ $('vlist').addEventListener('click',e=>{
 $('addVid').addEventListener('click',()=>{seg='in';show('claude')});
 document.querySelector('.seg').addEventListener('click',e=>{const b=e.target.closest('[data-seg]');if(b){seg=b.dataset.seg;renderClaude()}});
 $('kindChips').addEventListener('click',e=>{const b=e.target.closest('[data-kind]');if(b){kind=b.dataset.kind;renderClaude()}});
-$('srcChips').addEventListener('click',e=>{const b=e.target.closest('[data-src]');if(b){src=b.dataset.src;renderClaude()}});
+$('srcChips').addEventListener('click',e=>{
+  if(e.target.closest('[data-srcnew]')){const w=$('srcNew');w.hidden=!w.hidden;if(!w.hidden)$('srcNewText').focus();return}
+  const b=e.target.closest('[data-src]');if(b){src=b.dataset.src;renderClaude()}});
+$('srcNewAdd').addEventListener('click',()=>{
+  const t=$('srcNewText').value.trim().slice(0,24);if(!t)return;
+  const list=[...new Set([...(S.settings.srcs||[]),t])];S.settings={...S.settings,srcs:list};save('meta/settings',{...S.settings});
+  src=t;$('srcNewText').value='';$('srcNew').hidden=true;renderClaude();
+});
 $('ilist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b&&db){b.disabled=true;db.doc('inbox/'+b.dataset.del).delete().catch(()=>{b.disabled=false})}});
 $('copyAll').addEventListener('click',()=>copyText(outText(),$('copyAllMsg')));
 $('clearAll').addEventListener('click',async()=>{
