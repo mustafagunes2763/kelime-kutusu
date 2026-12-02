@@ -1,5 +1,12 @@
 [
  {
+  "id": "video-durant",
+  "title": "Video: Durant ve Tari röportajı",
+  "desc": "Çift altyazılı video (Videolar'a eklenir) + efficient, contagious, X factor, stepping stone…",
+  "file": "packs/video-durant.json",
+  "count": 16
+ },
+ {
   "id": "senin-4",
   "title": "Senin listen #4 (GTA SA)",
   "desc": "threads, trippin', wassup, gimme, smug, fare… + check out, crouch",
