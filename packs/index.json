@@ -1,5 +1,12 @@
 [
  {
+  "id": "video-lakers",
+  "title": "Video: Luka ve JJ Redick (Lakers)",
+  "desc": "Çift altyazılı video (Videolar'a eklenir) + slump, foul trouble, to wear down, down the stretch…",
+  "file": "packs/video-lakers.json",
+  "count": 16
+ },
+ {
   "id": "video-curry",
   "title": "Video: Steph Curry antrenmanı",
   "desc": "Çift altyazılı video (Videolar'a eklenir) + joint, sore, heart rate, to ramp up, resilience…",
