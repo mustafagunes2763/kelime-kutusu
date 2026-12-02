@@ -1,5 +1,12 @@
 [
  {
+  "id": "video-brady",
+  "title": "Video: Tom Brady'nin sabah rutini",
+  "desc": "Çift altyazılı video (Videolar'a eklenir) + stamina, warm up, routine, stiff, awkward…",
+  "file": "packs/video-brady.json",
+  "count": 18
+ },
+ {
   "id": "video-lakers",
   "title": "Video: Luka ve JJ Redick (Lakers)",
   "desc": "Çift altyazılı video (Videolar'a eklenir) + slump, foul trouble, to wear down, down the stretch…",
