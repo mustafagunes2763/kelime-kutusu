@@ -1,5 +1,12 @@
 [
  {
+  "id": "video-curry",
+  "title": "Video: Steph Curry antrenmanı",
+  "desc": "Çift altyazılı video (Videolar'a eklenir) + joint, sore, heart rate, to ramp up, resilience…",
+  "file": "packs/video-curry.json",
+  "count": 14
+ },
+ {
   "id": "video-durant",
   "title": "Video: Durant ve Tari röportajı",
   "desc": "Çift altyazılı video (Videolar'a eklenir) + efficient, contagious, X factor, stepping stone…",
