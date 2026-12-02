@@ -106,6 +106,27 @@ input[type=search]{width:100%;font-size:16px;padding:12px 14px;border-radius:8px
 .pill{font-size:12px;padding:3px 9px;border-radius:99px;white-space:nowrap;background:var(--pill)}
 .pill.k{background:var(--teal)}.pill.n{background:var(--red)}
 .empty{color:var(--muted);text-align:center;padding:24px 8px}
+.gstat{background:var(--panel);border-radius:14px;padding:14px;margin-bottom:14px}
+.gstat .gh{display:flex;justify-content:space-between;font-size:14px;margin-bottom:10px}.gstat .gh span{color:var(--muted)}
+.gbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--sep);margin-bottom:10px}.gbar i{display:block;height:100%}
+.gbtns{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.gbtns button{min-height:54px;border-radius:10px;border:1.5px solid var(--sep);background:transparent;font-size:13px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px}
+.gbtns b{font:700 18px "Courier Prime",monospace;color:var(--c)}
+.gbtns button[aria-pressed=true]{border-color:var(--c);background:var(--sep)}
+.sfrow{display:flex;gap:8px;margin-bottom:10px}.sfrow input[type=search]{margin:0;flex:1;min-width:0}
+.fbtn{position:relative;width:50px;flex:none;border-radius:8px;border:1.5px solid var(--line);background:transparent;display:flex;align-items:center;justify-content:center}
+.fbtn.on{border-color:var(--red)}.fbtn svg{width:22px;height:22px}
+.fbtn .bdg{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;border-radius:10px;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:flex;align-items:center;justify-content:center;padding:0 5px;box-sizing:border-box}
+.achips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px}.achips:empty{display:none}
+.achips button{display:flex;align-items:center;gap:6px;border:0;background:var(--pill);border-radius:999px;padding:0 12px;min-height:36px;font-size:13px;font-weight:500}
+.achips svg{width:14px;height:14px}
+.rcount{font-size:13px;color:var(--muted);margin:0 0 2px}
+.wlist .wh{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px}
+.dots{display:inline-flex;gap:3px}.dots i{width:8px;height:8px;border-radius:50%;background:var(--sep)}
+.when{font-size:13px;color:var(--muted);white-space:nowrap}.when.hot{color:#ff8a80;font-weight:600}
+.chip .dots{margin-left:6px}
+#fGo{position:sticky;bottom:0;box-shadow:0 -10px 16px var(--bg)}
+.shd{display:flex;justify-content:space-between;align-items:center}.shd button{background:none;border:0;color:#ff8a80;font-weight:600;font-size:14px;min-height:44px}
 .lbl{font-size:13px;color:var(--muted);margin:0 0 6px}
 .chip[disabled]{opacity:.4;cursor:not-allowed}
 .prompt{font:700 13px "Courier Prime",monospace;color:var(--cmuted);margin:0 0 6px}
@@ -229,6 +250,17 @@ body.navon .wrap{padding-bottom:100px}
   </div>
 </div>
 
+<div class="sheet" id="fSheet" hidden>
+  <div role="dialog" aria-label="Süz ve sırala">
+    <div class="shd"><h2 style="margin:0">Süz ve sırala</h2><button id="fClear">Temizle</button></div>
+    <p class="lbl">Deste</p><div class="chips" id="fDeck" role="group" aria-label="Deste"></div>
+    <p class="lbl">Tür</p><div class="chips" id="fPos" role="group" aria-label="Tür"></div>
+    <p class="lbl">Güç (ne kadar oturdu)</p><div class="chips" id="fStr" role="group" aria-label="Güç"></div>
+    <p class="lbl">Sırala</p><div class="chips" id="fSort" role="group" aria-label="Sırala"></div>
+    <button class="show" id="fGo">Göster</button>
+  </div>
+</div>
+
 <!-- ÇALIŞMA -->
 <section id="v-study" hidden>
   <div class="bar">
@@ -283,8 +315,10 @@ body.navon .wrap{padding-bottom:100px}
   <button class="pkbanner" id="packBanner" hidden><span><b id="pkTitle" style="display:block"></b><span id="pkSub" style="font-size:13px;color:var(--muted)"></span></span><span class="go" id="pkGo">Göster</span></button>
   <div id="packWrap" hidden><ul class="wlist" id="packList" style="margin-bottom:14px"></ul></div>
   <p class="hint" id="packMsg" style="margin:0 0 10px"></p>
-  <input id="q" type="search" placeholder="Ara (İngilizce ya da Türkçe)" autocomplete="off" aria-label="Kelime ara">
-  <div class="chips" id="stChips" role="group" aria-label="Duruma göre süz"></div>
+  <div class="gstat" id="gstat"></div>
+  <div class="sfrow"><input id="q" type="search" placeholder="Ara (İngilizce ya da Türkçe)" autocomplete="off" aria-label="Kelime ara"><button class="fbtn" id="fBtn" aria-label="Süz ve sırala"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="bdg" id="fBadge" hidden></span></button></div>
+  <div class="achips" id="aChips"></div>
+  <p class="rcount" id="rCount"></p>
   <ul class="wlist" id="wlist"></ul>
   <button class="ghost" style="width:100%;margin-top:16px" id="toHist">Çalışma geçmişi</button>
 </section>
@@ -392,7 +426,7 @@ body.navon .wrap{padding-bottom:100px}
 <script type="module">
 const firebaseConfig={apiKey:"AIzaSyD6qa_2d6x9d670KUIGalp8iiJHkBFup18",authDomain:"kelimecim-59671.firebaseapp.com",projectId:"kelimecim-59671",storageBucket:"kelimecim-59671.firebasestorage.app",messagingSenderId:"687418566304",appId:"1:687418566304:web:06cd6c3ddb35a4bac00bc5"};
 {
-const APP_VERSION='19';
+const APP_VERSION='20';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -418,6 +452,10 @@ const SRCS=['Dizi/film','Oyun','GTA SA','Müzik','Kitap','Basketbol','Video','Ok
 const KINDS=['Kelime','Cümle','Soru'];let kind='Kelime',clearArmed=false;
 const FBK=['Hata','İstek','Fikir'];let fbKind='Hata',fbArmed=false;
 const ST=[['all','Tümü'],['n','Yeni'],['l','Öğreniliyor'],['k','Oturdu']];let stF='all';
+const SORTS=[['n','Ekleniş sırası'],['new','Son eklenen'],['az','A–Z'],['weak','En zayıf önce'],['due','Tekrar günü']];
+const STRC=['','#ff5d52','#ffa53d','#d8d64a','#3ccf8e'];
+let fl={deck:'',pos:'',str:[],sort:'n'};try{Object.assign(fl,JSON.parse(localStorage.getItem('kk-lf')||'{}'))}catch(e){}
+let fPushed=false;
 const S={sent:[],videos:[],feedback:[],packs:[],packsDone:[],inbox:[],cards:[],prog:{},sessions:[],note:null,settings:{newPerDay:10,sentGoal:3},deck:'Tümü',ready:false};
 let db=null,Q=[],cur=null,curT='r',curItem=null,cm='flip',sess=null,view='home',seg='out';
 let mode='mix';try{mode=localStorage.getItem('kk-mode')||'mix'}catch(e){}
@@ -433,6 +471,7 @@ function syncHistory(){
 }
 window.addEventListener('popstate',()=>{
   if(ignorePop){ignorePop=false;return}
+  if(!$('fSheet').hidden){fPushed=false;$('fSheet').hidden=true;renderList();return}
   hasEntry=false;
   if(!$('modeSheet').hidden){$('modeSheet').hidden=true;render();return}
   if(view==='study'){$('quit').click();return}
@@ -467,6 +506,8 @@ function schedule(prev,r){
 }
 const fmtIvl=d=>d<1?'10 dk':d<30?d+' gün':Math.round(d/30)+' ay';
 const stateOf=c=>{const p=S.prog[c.id];return !p?'n':p.ivl>=21?'k':'l'};
+const strOf=c=>{const p=S.prog[c.id];if(!p)return 0;const i=p.ivl||0;return i>=21?4:i>=7?3:i>=3?2:1};
+const dotsH=n=>`<span class="dots" role="img" aria-label="Güç ${n}/4">${[0,1,2,3].map(i=>`<i${i<n?` style="background:${STRC[n]}"`:''}></i>`).join('')}</span>`;
 const inDeck=c=>S.deck==='Tümü'||c.deck===S.deck;
 const perDay=()=>+S.settings.newPerDay||10;
 const sentGoal=()=>+S.settings.sentGoal||3;
@@ -599,14 +640,45 @@ function renderList(){
   $('packBanner').style.borderColor=np.length?'':'var(--line)';
   if(!$('packWrap').hidden)$('packList').innerHTML=S.packs.map(p=>{const done=S.packsDone.includes(p.id);
     return `<li><div><span class="w">${esc(p.title)}</span><span class="t">${esc(p.desc||'')} · ${+p.count||0} kelime</span></div>${done?'<span class="pill k">eklendi</span>':`<button class="del" data-pack="${esc(p.id)}" style="border-color:var(--ink);font-weight:600">Ekle</button>`}</li>`}).join('');
-  $('stChips').innerHTML=ST.map(([k,l])=>`<button class="chip" data-st="${k}" aria-pressed="${k===stF}">${l}</button>`).join('');
-  const q=$('q').value.trim().toLocaleLowerCase('tr');
-  const rows=S.cards.filter(c=>(stF==='all'||stateOf(c)===stF)&&(!q||(c.en+' '+c.tr+' '+(c.deck||'')).toLocaleLowerCase('tr').includes(q)));
-  const lab={n:'yeni',l:'öğreniliyor',k:'oturdu'};
-  $('wlist').innerHTML=rows.length?rows.slice(0,400).map(c=>{const s=stateOf(c),p=S.prog[c.id];let when='';
-    if(p){const d=Math.round((p.due-sod())/DAY);when=d<=0?' · bugün':` · ${d} gün sonra`}
-    return `<li><div><span class="w">${esc(c.en)}</span><span class="t">${c.pos?esc(c.pos)+' · ':''}${esc(c.tr)} · ${esc(c.deck||'')}${when}</span></div><span class="pill ${s}">${lab[s]}</span></li>`}).join(''):'<li class="empty">Kelime bulunamadı.</li>';
+  const cnt={n:0,l:0,k:0};S.cards.forEach(c=>cnt[stateOf(c)]++);const tot=S.cards.length||1;
+  $('gstat').innerHTML=`<div class="gh"><b>Genel durum</b><span>%${Math.round(cnt.k/tot*100)} oturdu</span></div><div class="gbar" aria-hidden="true"><i style="width:${cnt.k/tot*100}%;background:var(--teal)"></i><i style="width:${cnt.l/tot*100}%;background:#e7b04a"></i><i style="width:${cnt.n/tot*100}%;background:var(--red)"></i></div><div class="gbtns" role="group" aria-label="Duruma göre süz">${[['k','Oturdu','#3ccf8e'],['l','Öğreniliyor','#e7b04a'],['n','Yeni','#ff8a80']].map(([k,l,c])=>`<button data-st="${k}" aria-pressed="${stF===k}" style="--c:${c}"><b>${cnt[k]}</b>${l}</button>`).join('')}</div>`;
+  const nf=(fl.deck?1:0)+(fl.pos?1:0)+(fl.str.length?1:0)+(fl.sort!=='n'?1:0);
+  $('fBadge').hidden=!nf;$('fBadge').textContent=nf;$('fBtn').classList.toggle('on',!!nf);
+  const xs='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+  const ac=[];if(fl.deck)ac.push(['deck',fl.deck]);if(fl.pos)ac.push(['pos',fl.pos]);
+  if(fl.str.length)ac.push(['str','Güç '+[...fl.str].sort().join(', ')]);if(fl.sort!=='n')ac.push(['sort',SORTS.find(x=>x[0]===fl.sort)[1]]);
+  $('aChips').innerHTML=ac.map(([k,l])=>`<button data-rm="${k}" aria-label="${esc(l)} filtresini kaldır">${esc(l)}${xs}</button>`).join('');
+  const rows=listRows();
+  $('rCount').textContent=rows.length+' kelime';
+  const today=sod();
+  $('wlist').innerHTML=rows.length?rows.slice(0,400).map(c=>{const p=S.prog[c.id],n=strOf(c);let w,hot=false;
+    if(!p){w='yeni';hot=true}else{const d=Math.round((p.due-today)/DAY);w=d<=0?'bugün':d===1?'yarın':d+' gün';hot=d<=0}
+    return `<li><div><span class="wh"><span class="w">${esc(c.en)}</span>${dotsH(n)}</span><span class="t">${esc(c.tr)}${c.deck?' · '+esc(c.deck):''}</span></div><span class="when${hot?' hot':''}">${w}</span></li>`}).join(''):'<li class="empty">Kelime bulunamadı.</li>';
+  if(!$('fSheet').hidden)renderFSheet();
 }
+function listRows(){
+  const q=$('q').value.trim().toLocaleLowerCase('tr');
+  const r=S.cards.filter(c=>(stF==='all'||stateOf(c)===stF)&&(!fl.deck||c.deck===fl.deck)&&(!fl.pos||c.pos===fl.pos)&&(!fl.str.length||fl.str.includes(strOf(c)))&&(!q||(c.en+' '+c.tr+' '+(c.deck||'')).toLocaleLowerCase('tr').includes(q)));
+  const due=c=>{const p=S.prog[c.id];return p?p.due||0:Infinity};
+  if(fl.sort==='new')r.reverse();
+  else if(fl.sort==='az')r.sort((a,b)=>String(a.en).replace(/^to /i,'').localeCompare(String(b.en).replace(/^to /i,''),'en'));
+  else if(fl.sort==='weak')r.sort((a,b)=>((strOf(a)||9)-(strOf(b)||9))||(due(a)-due(b)));
+  else if(fl.sort==='due')r.sort((a,b)=>due(a)-due(b));
+  return r;
+}
+function saveFl(){try{localStorage.setItem('kk-lf',JSON.stringify(fl))}catch(e){}}
+function renderFSheet(){
+  const decks=[...new Set(S.cards.map(c=>c.deck).filter(Boolean))];
+  if(fl.deck&&!decks.includes(fl.deck))fl.deck='';
+  $('fDeck').innerHTML=['',...decks].map(d=>`<button class="chip" data-fd="${esc(d)}" aria-pressed="${d===fl.deck}">${d?esc(d):'Tümü'}<small>${d?S.cards.filter(c=>c.deck===d).length:S.cards.length}</small></button>`).join('');
+  const poss=['isim','fiil','sıfat','zarf','phrasal verb','kalıp'].filter(x=>S.cards.some(c=>c.pos===x));
+  $('fPos').innerHTML=['',...poss].map(x=>`<button class="chip" data-fp="${esc(x)}" aria-pressed="${x===fl.pos}">${x?esc(x):'Tümü'}</button>`).join('');
+  $('fStr').innerHTML=[1,2,3,4].map(n=>`<button class="chip" data-fs="${n}" aria-pressed="${fl.str.includes(n)}">${n===1?'1 · zayıf':n===4?'4 · oturdu':n}${dotsH(n)}</button>`).join('');
+  $('fSort').innerHTML=SORTS.map(([k,l])=>`<button class="chip" data-fo="${k}" aria-pressed="${k===fl.sort}">${l}</button>`).join('');
+  $('fGo').textContent=listRows().length+' kelimeyi göster';
+}
+function openFSheet(){renderFSheet();$('fSheet').hidden=false;history.pushState({kk:1,f:1},'');fPushed=true}
+function closeFSheet(){$('fSheet').hidden=true;renderList();if(fPushed){fPushed=false;ignorePop=true;history.back()}}
 const fmtT=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function renderVids(){
   $('vidCount').textContent=S.videos.length?S.videos.length+' video':'';
@@ -827,7 +899,22 @@ $('rate').addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b
 $('quit').addEventListener('click',()=>{if(sess&&sess.seen.size)finish();else{sess=null;show('home')}});
 $('toHist').addEventListener('click',()=>show('hist'));
 $('q').addEventListener('input',renderList);
-$('stChips').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){stF=b.dataset.st;renderList()}});
+$('gstat').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(b){stF=stF===b.dataset.st?'all':b.dataset.st;renderList()}});
+$('fBtn').addEventListener('click',openFSheet);
+$('fGo').addEventListener('click',closeFSheet);
+$('fSheet').addEventListener('click',e=>{
+  if(e.target===$('fSheet')){closeFSheet();return}
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.fd!==undefined)fl.deck=b.dataset.fd;
+  else if(b.dataset.fp!==undefined)fl.pos=b.dataset.fp;
+  else if(b.dataset.fs){const n=+b.dataset.fs;fl.str=fl.str.includes(n)?fl.str.filter(x=>x!==n):[...fl.str,n]}
+  else if(b.dataset.fo)fl.sort=b.dataset.fo;
+  else if(b.id==='fClear'){fl={deck:'',pos:'',str:[],sort:'n'};stF='all'}
+  else return;
+  saveFl();renderList();
+});
+$('aChips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const k=b.dataset.rm;
+  if(k==='str')fl.str=[];else if(k==='sort')fl.sort='n';else fl[k]='';saveFl();renderList()});
 $('packBanner').addEventListener('click',()=>{$('packWrap').hidden=!$('packWrap').hidden;renderList()});
 $('packList').addEventListener('click',async e=>{
   const b=e.target.closest('[data-pack]');if(!b||!db)return;
