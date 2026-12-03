@@ -402,6 +402,7 @@ body.navon .wrap{padding-bottom:100px}
   <div class="hrow"><h2>Ayarlar</h2></div>
   <p class="sect">ÇALIŞMA</p>
   <label class="row"><span>Günde yeni kelime</span><select id="setPer"><option>5</option><option>10</option><option>15</option><option>20</option><option>30</option></select></label>
+  <p class="rcount" id="setMsg" role="status" hidden style="color:#3ccf8e;margin:4px 0 8px"></p>
   <label class="row"><span>Varsayılan mod</span><select id="setMode"></select></label>
   <label class="row"><span>Günlük cümle hedefi</span><select id="setGoal"><option>2</option><option>3</option><option>5</option></select></label>
   <p class="sect">GÖRÜNÜM</p>
@@ -426,7 +427,7 @@ body.navon .wrap{padding-bottom:100px}
 <script type="module">
 const firebaseConfig={apiKey:"AIzaSyD6qa_2d6x9d670KUIGalp8iiJHkBFup18",authDomain:"kelimecim-59671.firebaseapp.com",projectId:"kelimecim-59671",storageBucket:"kelimecim-59671.firebasestorage.app",messagingSenderId:"687418566304",appId:"1:687418566304:web:06cd6c3ddb35a4bac00bc5"};
 {
-const APP_VERSION='20';
+const APP_VERSION='21';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -784,12 +785,13 @@ function reveal(res){
   for(const b of $('rate').querySelectorAll('button')){const r=+b.dataset.r;b.querySelector('small').textContent=sess&&sess.practice?(r===0?'tekrara ekle':'aynı kalır'):fmtIvl(schedule(S.prog[PK(cur.id,curT)],r).ivl);b.classList.toggle('sug',!!res&&res.r===r)}
 }
 const pendingSaves=[];
-function flushSaves(){while(pendingSaves.length){const [p,d]=pendingSaves.shift();save(p,d)}}
-function save(path,data){
-  if(!db){pendingSaves.push([path,data]);return Promise.resolve()}
-  const p=db.doc(path).set(data).catch(e=>{status('Kaydedilemedi ('+(e&&e.code||'hata')+'). Bağlantını kontrol et.')});
+function flushSaves(){while(pendingSaves.length){const [p,d,o]=pendingSaves.shift();save(p,d,o)}}
+function save(path,data,opt){
+  if(!db){pendingSaves.push([path,data,opt]);return Promise.resolve()}
+  const p=db.doc(path).set(data,opt).catch(e=>{status('Kaydedilemedi ('+(e&&e.code||'hata')+'). Bağlantını kontrol et.')});
   return Promise.race([p,new Promise(r=>setTimeout(r,1200))]);
 }
+function setSetting(patch){S.settings={...S.settings,...patch};save('meta/settings',patch,{merge:true});render()}
 function rate(r){
   if(!cur||$('back').hidden)return;
   const key=PK(cur.id,curT),prev=S.prog[key];
@@ -943,7 +945,7 @@ $('srcChips').addEventListener('click',e=>{
   const b=e.target.closest('[data-src]');if(b){src=b.dataset.src;renderClaude()}});
 $('srcNewAdd').addEventListener('click',()=>{
   const t=$('srcNewText').value.trim().slice(0,24);if(!t)return;
-  const list=[...new Set([...(S.settings.srcs||[]),t])];S.settings={...S.settings,srcs:list};save('meta/settings',{...S.settings});
+  const list=[...new Set([...(S.settings.srcs||[]),t])];setSetting({srcs:list});
   src=t;$('srcNewText').value='';$('srcNew').hidden=true;renderClaude();
 });
 $('ilist').addEventListener('click',e=>{const b=e.target.closest('[data-del]');if(b&&db){b.disabled=true;db.doc('inbox/'+b.dataset.del).delete().catch(()=>{b.disabled=false})}});
@@ -984,8 +986,8 @@ $('fbClear').addEventListener('click',async()=>{
   for(const f of S.feedback.slice())db.doc('feedback/'+f.id).delete().catch(()=>{});
   b.disabled=false;b.textContent="Claude'a gönderdim, notları temizle";$('fbMsg').textContent='Notlar temizlendi.';
 });
-$('setPer').addEventListener('change',()=>{const n=+$('setPer').value;if(!db||n===perDay())return;S.settings={...S.settings,newPerDay:n};save('meta/settings',{...S.settings})});
-$('setGoal').addEventListener('change',()=>{const n=+$('setGoal').value;if(!db)return;S.settings={...S.settings,sentGoal:n};save('meta/settings',{...S.settings})});
+$('setPer').addEventListener('change',()=>{const n=+$('setPer').value;if(n===perDay())return;setSetting({newPerDay:n});const m=$('setMsg');m.textContent='✓ Kaydedildi: günde '+n+' yeni kelime';m.hidden=false;clearTimeout(m._t);m._t=setTimeout(()=>m.hidden=true,3000)});
+$('setGoal').addEventListener('change',()=>{const n=+$('setGoal').value;setSetting({sentGoal:n})});
 $('setMode').addEventListener('change',()=>{mode=$('setMode').value;try{localStorage.setItem('kk-mode',mode)}catch(x){}});
 $('setTheme').addEventListener('change',()=>{const t=$('setTheme').value;try{if(t==='auto')localStorage.removeItem('kk-theme');else localStorage.setItem('kk-theme',t)}catch(x){}applyTheme(t==='auto'?null:t)});
 $('backupBtn').addEventListener('click',()=>{
@@ -1045,7 +1047,7 @@ async function makeFB(){
     onSnapshot:(next,err)=>onSnapshot(query(collection(fs,P(path)),...ops),s=>next({docs:s.docs.map(wrap),metadata:s.metadata}),err)
   });
   const D=path=>({
-    set:data=>setDoc(doc(fs,P(path)),data),
+    set:(data,opt)=>opt?setDoc(doc(fs,P(path)),data,opt):setDoc(doc(fs,P(path)),data),
     delete:()=>deleteDoc(doc(fs,P(path))),
     onSnapshot:(next,err)=>onSnapshot(doc(fs,P(path)),s=>next(wrap(s)),err)
   });
