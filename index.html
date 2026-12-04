@@ -86,6 +86,10 @@ button:focus-visible,input:focus-visible,.card:focus-visible{outline:3px solid #
 .extr{margin:0 0 8px;color:var(--cmuted);font-size:16px}
 .cnote{margin:0;font-size:15px;background:var(--notebg);border-radius:6px;padding:8px 10px;color:var(--noteink)}
 .cnote:empty{display:none}
+.cmn{margin:10px 0 0;font-size:16px;line-height:1.45;background:var(--notebg);color:var(--noteink);border-radius:6px;padding:8px 10px;border-left:4px solid #e7b04a}
+.lch{font-size:11px;font-weight:700;color:#ff8a80;border:1px solid #ff8a80;border-radius:6px;padding:1px 6px}
+.tag.fr{color:var(--cmuted)}.tag.fr.C{color:var(--no)}
+.ln .len span.kw{text-decoration:underline;text-decoration-color:var(--u);text-decoration-thickness:3px;text-underline-offset:4px}
 @keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 .show{display:block;width:100%;margin-top:18px;min-height:56px;border:0;border-radius:10px;background:var(--ink);color:var(--bg);font-weight:700;font-size:17px}
 .rate{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:18px}
@@ -256,6 +260,8 @@ body.navon .wrap{padding-bottom:100px}
     <p class="lbl">Deste</p><div class="chips" id="fDeck" role="group" aria-label="Deste"></div>
     <p class="lbl">Tür</p><div class="chips" id="fPos" role="group" aria-label="Tür"></div>
     <p class="lbl">Güç (ne kadar oturdu)</p><div class="chips" id="fStr" role="group" aria-label="Güç"></div>
+    <p class="lbl">Sıklık (günlük İngilizcede)</p><div class="chips" id="fFr" role="group" aria-label="Sıklık"></div>
+    <p class="lbl">Özel</p><div class="chips" id="fLch" role="group" aria-label="Özel"></div>
     <p class="lbl">Sırala</p><div class="chips" id="fSort" role="group" aria-label="Sırala"></div>
     <button class="show" id="fGo">Göster</button>
   </div>
@@ -269,7 +275,7 @@ body.navon .wrap{padding-bottom:100px}
   </div>
   <div class="card" id="card" tabindex="0">
     <span class="redline"></span>
-    <div class="ctop"><span class="tag" id="cDeck"></span><button class="tag pos" id="cPos" hidden aria-expanded="false"></button><span class="tag new" id="cNew" hidden>yeni</span><span class="tag" id="cMode" style="margin-left:auto;color:var(--cmuted)"></span></div>
+    <div class="ctop"><span class="tag" id="cDeck"></span><button class="tag pos" id="cPos" hidden aria-expanded="false"></button><span class="tag fr" id="cFr" hidden></span><span class="tag new" id="cNew" hidden>yeni</span><span class="tag" id="cMode" style="margin-left:auto;color:var(--cmuted)"></span></div>
     <p class="poshelp" id="posHelp" hidden></p>
     <div id="front"></div>
     <div class="back" id="back" hidden></div>
@@ -347,7 +353,7 @@ body.navon .wrap{padding-bottom:100px}
       <button id="pStop" aria-pressed="false" aria-label="Her cümlede dur">Dur</button>
     </div>
   </div>
-  <p class="hint" style="margin:4px 0 10px">Kelimeye dokun: Claude'a gönderilecekler listesine ekle. TR: Türkçesi. Saat: oradan oynat.</p>
+  <p class="hint" style="margin:4px 0 10px">Altı çizili kelimeler destende var (renk = ne kadar oturdu). Başka kelimeye dokun: Claude'a gönder. TR: Türkçesi. Saat: oradan oynat.</p>
   <div class="lines" id="lines"></div>
   <div class="wbar" id="wbar" hidden><b id="wsel"></b><button class="wadd" id="wadd">Ekle</button><button class="wx" id="wx" aria-label="Kapat">✕</button></div>
 </section>
@@ -427,7 +433,7 @@ body.navon .wrap{padding-bottom:100px}
 <script type="module">
 const firebaseConfig={apiKey:"AIzaSyD6qa_2d6x9d670KUIGalp8iiJHkBFup18",authDomain:"kelimecim-59671.firebaseapp.com",projectId:"kelimecim-59671",storageBucket:"kelimecim-59671.firebasestorage.app",messagingSenderId:"687418566304",appId:"1:687418566304:web:06cd6c3ddb35a4bac00bc5"};
 {
-const APP_VERSION='21';
+const APP_VERSION='22';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
@@ -455,7 +461,7 @@ const FBK=['Hata','İstek','Fikir'];let fbKind='Hata',fbArmed=false;
 const ST=[['all','Tümü'],['n','Yeni'],['l','Öğreniliyor'],['k','Oturdu']];let stF='all';
 const SORTS=[['n','Ekleniş sırası'],['new','Son eklenen'],['az','A–Z'],['weak','En zayıf önce'],['due','Tekrar günü']];
 const STRC=['','#ff5d52','#ffa53d','#d8d64a','#3ccf8e'];
-let fl={deck:'',pos:'',str:[],sort:'n'};try{Object.assign(fl,JSON.parse(localStorage.getItem('kk-lf')||'{}'))}catch(e){}
+let fl={deck:'',pos:'',str:[],sort:'n',fr:'',lch:false};try{Object.assign(fl,JSON.parse(localStorage.getItem('kk-lf')||'{}'))}catch(e){}
 let fPushed=false;
 const S={sent:[],videos:[],feedback:[],packs:[],packsDone:[],inbox:[],cards:[],prog:{},sessions:[],note:null,settings:{newPerDay:10,sentGoal:3},deck:'Tümü',ready:false};
 let db=null,Q=[],cur=null,curT='r',curItem=null,cm='flip',sess=null,view='home',seg='out';
@@ -489,27 +495,67 @@ function show(v){
   window.scrollTo(0,0);render();syncHistory();
 }
 
-/* --- aralıklı tekrar (SM-2 tarzı) --- */
+/* --- aralıklı tekrar (FSRS) --- */
+/* FSRS-5 (varsayılan parametreler, hedef hatırlama %90). Eski SM-2 kayıtları ilk tekrarda otomatik çevrilir. */
+const FW=[0.40255,1.18385,3.173,15.69105,7.1949,0.5345,1.4604,0.0046,1.54575,0.1192,1.01925,1.9395,0.11,0.29605,2.2698,0.2315,2.9898,0.51655,0.6621];
+const F_DECAY=-0.5,F_FACTOR=19/81,F_RET=0.9,F_MAX=365;
+const clampD=d=>Math.min(10,Math.max(1,d));
+const fD0=g=>clampD(FW[4]-Math.exp(FW[5]*(g-1))+1);
+const fR=(t,st)=>Math.pow(1+F_FACTOR*t/st,F_DECAY);
+const fIvl=st=>Math.min(F_MAX,Math.max(1,Math.round(st/F_FACTOR*(Math.pow(F_RET,1/F_DECAY)-1))));
+const dayNo=t=>{const d=new Date(t);d.setHours(0,0,0,0);return Math.round(+d/DAY)};
 function schedule(prev,r){
-  const p=Object.assign({ease:2.5,ivl:0,reps:0,lapses:0},prev||{});
-  if(r===0){p.reps=0;p.lapses+=1;p.ease=Math.max(1.3,+(p.ease-.2).toFixed(2));p.ivl=0;p.due=Date.now()+6e5}
+  const g=r+1,now=Date.now();
+  const p=Object.assign({reps:0,lapses:0},prev||{});
+  if(!prev||!prev.last){p.s=FW[g-1];p.d=fD0(g)}
   else{
-    let iv;
-    if(p.reps===0)iv=[0,1,1,3][r];
-    else if(p.reps===1)iv=[0,2,3,5][r];
-    else iv=r===1?Math.max(p.ivl+1,p.ivl*1.2):r===2?Math.max(p.ivl+1,p.ivl*p.ease):Math.max(p.ivl+2,p.ivl*p.ease*1.3);
-    iv=Math.round(iv);
-    if(r===1)p.ease=Math.max(1.3,+(p.ease-.15).toFixed(2));
-    if(r===3)p.ease=+(p.ease+.15).toFixed(2);
-    p.reps+=1;p.ivl=iv;p.due=sod()+iv*DAY;
+    if(p.s==null){p.s=Math.max(.5,+p.ivl||0);p.d=clampD(5.3+(2.5-(+p.ease||2.5))/1.2*3.7)}
+    const el=Math.max(0,dayNo(now)-dayNo(prev.last));
+    if(el===0)p.s=p.s*Math.exp(FW[17]*(g-3+FW[18]));
+    else{const R=fR(el,p.s);
+      if(g===1)p.s=Math.min(p.s,FW[11]*Math.pow(p.d,-FW[12])*(Math.pow(p.s+1,FW[13])-1)*Math.exp(FW[14]*(1-R)));
+      else p.s=p.s*(1+Math.exp(FW[8])*(11-p.d)*Math.pow(p.s,-FW[9])*(Math.exp(FW[10]*(1-R))-1)*(g===2?FW[15]:1)*(g===4?FW[16]:1));
+    }
+    const nd=p.d-FW[6]*(g-3)*(10-p.d)/9;
+    p.d=clampD(FW[7]*fD0(4)+(1-FW[7])*nd);
   }
-  p.last=Date.now();p.lastR=r;return p;
+  p.s=+Math.max(.1,p.s).toFixed(4);p.d=+p.d.toFixed(3);delete p.ease;p.alg='fsrs';
+  if(r===0){p.reps=0;p.lapses+=1;p.ivl=0;p.due=now+6e5}
+  else{const iv=fIvl(p.s);p.reps+=1;p.ivl=iv;p.due=sod()+iv*DAY}
+  p.last=now;p.lastR=r;return p;
 }
 const fmtIvl=d=>d<1?'10 dk':d<30?d+' gün':Math.round(d/30)+' ay';
 const stateOf=c=>{const p=S.prog[c.id];return !p?'n':p.ivl>=21?'k':'l'};
 const strOf=c=>{const p=S.prog[c.id];if(!p)return 0;const i=p.ivl||0;return i>=21?4:i>=7?3:i>=3?2:1};
 const dotsH=n=>`<span class="dots" role="img" aria-label="Güç ${n}/4">${[0,1,2,3].map(i=>`<i${i<n?` style="background:${STRC[n]}"`:''}></i>`).join('')}</span>`;
 const inDeck=c=>S.deck==='Tümü'||c.deck===S.deck;
+/* Sıklık: OpenSubtitles 2018 İngilizce kelime sıklığı (FrequencyWords, CC BY-SA 4.0). A = ilk 3000 (sık), B = 3000-9000 (orta), C = nadir */
+let FREQ=null;const frCache=new Map();
+const FR_LBL={A:'sık',B:'orta',C:'nadir'},FR_N={A:0,B:1,C:2};
+/* senin hedeflerinle ilgili desteler asla 'nadir' sayılmaz (tatil, kendi hataların, yüzme/okul) */
+const OWN_DECKS=new Set(['Seyahat','Hatalarım','Okul & spor','Günlük','Senin listen']);
+const STOP=new Set('to a an the of on in at up out off down with for by it its someone something somebody one oneself your my his her their our be is was were are am been i you he she we they me him them us and or not no from into over about away as so if than then this that these those there here what who how all some any ve ll re d s t m'.split(' '));
+const IRR={get:['got','gotten'],take:['took','taken'],come:['came'],go:['went','gone'],make:['made'],give:['gave','given'],hold:['held'],keep:['kept'],break:['broke','broken'],tear:['tore','torn'],stand:['stood'],fall:['fell','fallen'],run:['ran'],send:['sent'],bring:['brought'],think:['thought'],feel:['felt'],leave:['left'],lose:['lost'],pay:['paid'],say:['said'],tell:['told'],find:['found'],build:['built'],wear:['wore','worn'],beat:['beaten'],drive:['drove','driven'],throw:['threw','thrown'],stick:['stuck'],swim:['swam','swum'],catch:['caught'],fight:['fought'],buy:['bought'],sell:['sold'],lay:['laid'],lie:['lay','lain','lying'],ride:['rode','ridden'],shoot:['shot'],steal:['stole','stolen'],hide:['hid','hidden'],bite:['bit','bitten'],slide:['slid'],sneak:['snuck'],dig:['dug'],bury:['buried'],weep:['wept'],sleep:['slept'],sweep:['swept'],deal:['dealt'],mean:['meant'],meet:['met'],lead:['led'],feed:['fed'],light:['lit'],win:['won'],begin:['began','begun'],sing:['sang','sung'],drink:['drank','drunk'],eat:['ate','eaten'],see:['saw','seen'],know:['knew','known'],grow:['grew','grown'],fly:['flew','flown'],draw:['drew','drawn'],blow:['blew','blown'],choose:['chose','chosen'],speak:['spoke','spoken'],wake:['woke','woken'],forget:['forgot','forgotten'],freeze:['froze','frozen'],strike:['struck'],hang:['hung'],shake:['shook','shaken'],withstand:['withstood'],overcome:['overcame']};
+function forms(b){const f=new Set([b,b+'s',b+'es',b+'ed',b+'d',b+'ing']);if(b.endsWith('e'))f.add(b.slice(0,-1)+'ing');if(/[^aeiou]y$/.test(b)){f.add(b.slice(0,-1)+'ies');f.add(b.slice(0,-1)+'ied')}if(/[^aeiou][aeiou][bdgmnprt]$/.test(b)){f.add(b+b.slice(-1)+'ed');f.add(b+b.slice(-1)+'ing')}(IRR[b]||[]).forEach(x=>f.add(x));return f}
+function headTokens(en){
+  let t=String(en||'').toLowerCase().replace(/\([^)]*\)/g,' ').replace(/[…]/g,' ').split('/')[0];
+  t=t.replace(/^\s*(to|a|an|the)\s+/,'');
+  return (t.match(/[a-z][a-z'-]*/g)||[]).map(w=>w.replace(/'(s|ll|re|ve|d|m)$/,'').replace(/n't$/,'').replace(/'+$/,'')).filter(w=>w&&!['someone','something','somebody',"someone's",'one\'s'].includes(w));
+}
+fetch('freq.txt').then(r=>r.ok?r.text():Promise.reject()).then(t=>{FREQ=new Map();t.split('\n').forEach((w,i)=>{w=w.trim();if(w&&!FREQ.has(w))FREQ.set(w,i+1)});frCache.clear();render()}).catch(()=>{});
+function wRank(w){let best=Infinity;for(const part of w.split('-')){let r=Infinity;for(const f of forms(part)){const v=FREQ.get(f);if(v&&v<r)r=v}if(part.length<2)r=1;best=Math.max(best===Infinity?0:best,r)}return best}
+function frOf(c){
+  if(c.fr&&FR_LBL[c.fr])return c.fr;if(!FREQ)return 'B';
+  const k=c.id+'|'+c.en;if(frCache.has(k))return frCache.get(k);
+  const ws=headTokens(c.en).filter(w=>!STOP.has(w));let r=1;
+  for(const w of ws)r=Math.max(r,wRank(w));
+  let band=r<=3000?'A':r<=9000?'B':'C';if(band==='C'&&OWN_DECKS.has(c.deck))band='B';frCache.set(k,band);return band;
+}
+/* İnatçı kart: en az 4 farklı günde "Bilmedim" denmiş (Claude ipucu yazınca leechAt ile sıfırlanır) */
+const LEECH=4;let FD=null,FDk='';
+function failMap(){const k=S.sessions.length+'|'+((S.sessions[0]||{}).ts||0);if(k!==FDk||!FD){FD=new Map();for(const x of S.sessions)for(const w of x.wrong||[]){if(!FD.has(w))FD.set(w,new Set());FD.get(w).add(x.date)}FDk=k}return FD}
+const failN=c=>{const v=failMap().get(c.en);return v?v.size:0};
+const isLeech=c=>failN(c)-(+c.leechAt||0)>=LEECH;
 const perDay=()=>+S.settings.newPerDay||10;
 const sentGoal=()=>+S.settings.sentGoal||3;
 /* İki ayrı takip: r = tanıma (İngilizce → Türkçe: Kart, Dinleme), p = üretme (Türkçe → İngilizce: Ters, Yazarak, Boşluk).
@@ -522,13 +568,14 @@ const unlocked=c=>{const r=S.prog[c.id];return !!r&&(r.reps||0)>=1&&r.seen!==dst
 function dueItems(){
   const e=eod(),tr=tracksFor(mode),out=[];
   for(const c of S.cards){if(!inDeck(c))continue;
-    for(const t of tr){const p=S.prog[PK(c.id,t)];if(p&&(p.due||0)<=e)out.push({c,t,due:p.due||0})}}
+    for(const t of tr){if(t==='p'&&frOf(c)==='C')continue;const p=S.prog[PK(c.id,t)];if(p&&(p.due||0)<=e)out.push({c,t,due:p.due||0})}}
   return out.sort((a,b)=>a.due-b.due);
 }
 /* yeni kartları destelerden sırayla (eşit) seç; başlangıç destesi her gün kayar */
 function fair(list,k){
   if(k<=0)return [];
   const g=new Map();for(const c of list){const d=c.deck||'Diğer';if(!g.has(d))g.set(d,[]);g.get(d).push(c)}
+  for(const q of g.values())q.sort((a,b)=>FR_N[frOf(a)]-FR_N[frOf(b)]);
   const ds=[...g.keys()].sort();if(!ds.length)return [];
   const sh=Math.floor(Date.now()/864e5)%ds.length,order=ds.slice(sh).concat(ds.slice(0,sh));
   const out=[];let i=0;
@@ -540,7 +587,7 @@ function newItems(){
   for(const [k,p] of Object.entries(S.prog))if(p.seen===today){if(isP(k))sp++;else sr++}
   const out=[];
   if(tr.includes('r'))out.push(...fair(S.cards.filter(c=>inDeck(c)&&!S.prog[c.id]),perDay()-sr).map(c=>({c,t:'r'})));
-  if(tr.includes('p'))out.push(...fair(S.cards.filter(c=>inDeck(c)&&!S.prog[c.id+'~p']&&unlocked(c)),Math.ceil(perDay()/2)-sp).map(c=>({c,t:'p'})));
+  if(tr.includes('p'))out.push(...fair(S.cards.filter(c=>inDeck(c)&&!S.prog[c.id+'~p']&&unlocked(c)&&frOf(c)!=='C'),Math.ceil(perDay()/2)-sp).map(c=>({c,t:'p'})));
   return out;
 }
 function streak(){
@@ -589,6 +636,7 @@ function backHTML(c,m,res){
   if(res)h+=res.r===2?'<p class="res ok">✓ Doğru!</p>':res.r===1?`<p class="res mid">Neredeyse! Doğru yazımı: ${esc(res.right)}</p>`:`<p class="res no">${res.input?`Senin cevabın: <s>${esc(res.input)}</s><br>`:''}Doğrusu: ${esc(res.right)}</p>`;
   if(m!=='flip'){h+=`<div class="wordb"><span>${esc(c.en)}</span>${spk('w')}</div>`;if(c.ex)h+=`<p class="ex">${highlight(c)}${spk('ex',1)}</p>`}
   if(m!=='rev'&&m!=='type'){h+=`<p class="tr">${esc(c.tr)}</p>`;if(c.exTr)h+=`<p class="extr">${esc(c.exTr)}</p>`}
+  if(c.mn)h+=`<p class="cmn"><b>Akılda tut:</b> ${esc(c.mn)}</p>`;
   if(c.note)h+=`<p class="cnote">${esc(c.note)}</p>`;
   return h;
 }
@@ -643,23 +691,23 @@ function renderList(){
     return `<li><div><span class="w">${esc(p.title)}</span><span class="t">${esc(p.desc||'')} · ${+p.count||0} kelime</span></div>${done?'<span class="pill k">eklendi</span>':`<button class="del" data-pack="${esc(p.id)}" style="border-color:var(--ink);font-weight:600">Ekle</button>`}</li>`}).join('');
   const cnt={n:0,l:0,k:0};S.cards.forEach(c=>cnt[stateOf(c)]++);const tot=S.cards.length||1;
   $('gstat').innerHTML=`<div class="gh"><b>Genel durum</b><span>%${Math.round(cnt.k/tot*100)} oturdu</span></div><div class="gbar" aria-hidden="true"><i style="width:${cnt.k/tot*100}%;background:var(--teal)"></i><i style="width:${cnt.l/tot*100}%;background:#e7b04a"></i><i style="width:${cnt.n/tot*100}%;background:var(--red)"></i></div><div class="gbtns" role="group" aria-label="Duruma göre süz">${[['k','Oturdu','#3ccf8e'],['l','Öğreniliyor','#e7b04a'],['n','Yeni','#ff8a80']].map(([k,l,c])=>`<button data-st="${k}" aria-pressed="${stF===k}" style="--c:${c}"><b>${cnt[k]}</b>${l}</button>`).join('')}</div>`;
-  const nf=(fl.deck?1:0)+(fl.pos?1:0)+(fl.str.length?1:0)+(fl.sort!=='n'?1:0);
+  const nf=(fl.deck?1:0)+(fl.pos?1:0)+(fl.str.length?1:0)+(fl.sort!=='n'?1:0)+(fl.fr?1:0)+(fl.lch?1:0);
   $('fBadge').hidden=!nf;$('fBadge').textContent=nf;$('fBtn').classList.toggle('on',!!nf);
   const xs='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
   const ac=[];if(fl.deck)ac.push(['deck',fl.deck]);if(fl.pos)ac.push(['pos',fl.pos]);
-  if(fl.str.length)ac.push(['str','Güç '+[...fl.str].sort().join(', ')]);if(fl.sort!=='n')ac.push(['sort',SORTS.find(x=>x[0]===fl.sort)[1]]);
+  if(fl.str.length)ac.push(['str','Güç '+[...fl.str].sort().join(', ')]);if(fl.fr)ac.push(['fr',FR_LBL[fl.fr]]);if(fl.lch)ac.push(['lch','İnatçılar']);if(fl.sort!=='n')ac.push(['sort',SORTS.find(x=>x[0]===fl.sort)[1]]);
   $('aChips').innerHTML=ac.map(([k,l])=>`<button data-rm="${k}" aria-label="${esc(l)} filtresini kaldır">${esc(l)}${xs}</button>`).join('');
   const rows=listRows();
   $('rCount').textContent=rows.length+' kelime';
   const today=sod();
   $('wlist').innerHTML=rows.length?rows.slice(0,400).map(c=>{const p=S.prog[c.id],n=strOf(c);let w,hot=false;
     if(!p){w='yeni';hot=true}else{const d=Math.round((p.due-today)/DAY);w=d<=0?'bugün':d===1?'yarın':d+' gün';hot=d<=0}
-    return `<li><div><span class="wh"><span class="w">${esc(c.en)}</span>${dotsH(n)}</span><span class="t">${esc(c.tr)}${c.deck?' · '+esc(c.deck):''}</span></div><span class="when${hot?' hot':''}">${w}</span></li>`}).join(''):'<li class="empty">Kelime bulunamadı.</li>';
+    return `<li><div><span class="wh"><span class="w">${esc(c.en)}</span>${dotsH(n)}${isLeech(c)?'<span class="lch">inatçı</span>':''}</span><span class="t">${esc(c.tr)}${c.deck?' · '+esc(c.deck):''}${frOf(c)==='C'?' · nadir':''}</span></div><span class="when${hot?' hot':''}">${w}</span></li>`}).join(''):'<li class="empty">Kelime bulunamadı.</li>';
   if(!$('fSheet').hidden)renderFSheet();
 }
 function listRows(){
   const q=$('q').value.trim().toLocaleLowerCase('tr');
-  const r=S.cards.filter(c=>(stF==='all'||stateOf(c)===stF)&&(!fl.deck||c.deck===fl.deck)&&(!fl.pos||c.pos===fl.pos)&&(!fl.str.length||fl.str.includes(strOf(c)))&&(!q||(c.en+' '+c.tr+' '+(c.deck||'')).toLocaleLowerCase('tr').includes(q)));
+  const r=S.cards.filter(c=>(stF==='all'||stateOf(c)===stF)&&(!fl.deck||c.deck===fl.deck)&&(!fl.pos||c.pos===fl.pos)&&(!fl.str.length||fl.str.includes(strOf(c)))&&(!fl.fr||frOf(c)===fl.fr)&&(!fl.lch||isLeech(c))&&(!q||(c.en+' '+c.tr+' '+(c.deck||'')).toLocaleLowerCase('tr').includes(q)));
   const due=c=>{const p=S.prog[c.id];return p?p.due||0:Infinity};
   if(fl.sort==='new')r.reverse();
   else if(fl.sort==='az')r.sort((a,b)=>String(a.en).replace(/^to /i,'').localeCompare(String(b.en).replace(/^to /i,''),'en'));
@@ -676,6 +724,9 @@ function renderFSheet(){
   $('fPos').innerHTML=['',...poss].map(x=>`<button class="chip" data-fp="${esc(x)}" aria-pressed="${x===fl.pos}">${x?esc(x):'Tümü'}</button>`).join('');
   $('fStr').innerHTML=[1,2,3,4].map(n=>`<button class="chip" data-fs="${n}" aria-pressed="${fl.str.includes(n)}">${n===1?'1 · zayıf':n===4?'4 · oturdu':n}${dotsH(n)}</button>`).join('');
   $('fSort').innerHTML=SORTS.map(([k,l])=>`<button class="chip" data-fo="${k}" aria-pressed="${k===fl.sort}">${l}</button>`).join('');
+  $('fFr').innerHTML=['','A','B','C'].map(x=>`<button class="chip" data-ffr="${x}" aria-pressed="${x===(fl.fr||'')}">${x?FR_LBL[x]:'Tümü'}</button>`).join('');
+  const nl=S.cards.filter(isLeech).length;
+  $('fLch').innerHTML=`<button class="chip" data-flch="1" aria-pressed="${!!fl.lch}">İnatçılar<small>${nl}</small></button>`;
   $('fGo').textContent=listRows().length+' kelimeyi göster';
 }
 function openFSheet(){renderFSheet();$('fSheet').hidden=false;history.pushState({kk:1,f:1},'');fPushed=true}
@@ -768,7 +819,7 @@ function next(){
   if(!Q.length){finish();return}
   curItem=Q[0];cur=curItem.c;curT=curItem.t;cm=pickMode(cur,curT);
   $('cDeck').textContent=cur.deck||'';$('cNew').hidden=!!S.prog[PK(cur.id,curT)];
-  $('cPos').hidden=!cur.pos;$('cPos').textContent=cur.pos||'';$('cPos').setAttribute('aria-expanded','false');$('posHelp').hidden=true;$('posHelp').textContent=POS_HELP[cur.pos]||'';$('cMode').textContent=(sess.practice?'serbest · ':'')+MODE_LBL[cm];
+  {const f=frOf(cur);$('cFr').hidden=false;$('cFr').textContent=FR_LBL[f];$('cFr').className='tag fr '+f}$('cPos').hidden=!cur.pos;$('cPos').textContent=cur.pos||'';$('cPos').setAttribute('aria-expanded','false');$('posHelp').hidden=true;$('posHelp').textContent=POS_HELP[cur.pos]||'';$('cMode').textContent=(sess.practice?'serbest · ':'')+MODE_LBL[cm];
   $('front').innerHTML=frontHTML(cur,cm);$('back').innerHTML='';$('back').hidden=true;
   $('rate').hidden=true;$('rate').querySelectorAll('button').forEach(b=>b.classList.remove('sug'));
   $('showBtn').hidden=cm==='type'||cm==='cloze';
@@ -838,7 +889,7 @@ function report(){
   const rec=S.sessions.slice(0,7);
   if(rec.length){L.push('Son çalışmalar:');rec.forEach(s=>L.push(`- ${s.date}: ${s.cards} kart (${s.newCount} yeni, ${s.mode||'flip'}${s.practice?', serbest':''}, ${s.minutes} dk) · bildim ${s.good}, kolay ${s.easy}, zor ${s.hard}, bilmedim ${s.again}`+((s.wrong||[]).length?` · zorlandıkların: ${s.wrong.join(', ')}`:'')))}
   const pk=Object.keys(S.prog).filter(isP);if(pk.length)L.push(`Üretme takibi (TR → EN): ${pk.length} kart · bugün tekrar: ${pk.filter(k=>(S.prog[k].due||0)<=eod()).length}`);
-  const hard=S.cards.filter(x=>(S.prog[x.id]||{}).lapses>=2).map(x=>x.en);
+  const hard=S.cards.filter(x=>failN(x)>=2).sort((a,b)=>failN(b)-failN(a)).map(x=>x.en);
   if(hard.length)L.push('En çok unuttukların: '+hard.join(', '));
   L.push('Desteler: '+[...new Set(S.cards.map(x=>x.deck))].join(', ')+' · son kart sırası: '+Math.max(0,...S.cards.map(x=>+x.n||0)));
   return L.join('\n');
@@ -848,8 +899,11 @@ function outText(){
   const ps=pendingSent();
   if(ps.length){L.push('','CÜMLELERİM (lütfen düzelt):');ps.slice().reverse().forEach(s=>L.push(`- [${s.id}] (${s.word}) ${s.text}`))}
   if(S.inbox.length){L.push('','İLETİLECEKLER:');S.inbox.slice().reverse().forEach(i=>L.push(`- [${i.kind||'Kelime'}] ${i.text}${i.src?' ('+i.src+')':''}`))}
+  const lc=S.cards.filter(isLeech);
+  if(lc.length){L.push('','İNATÇI KARTLAR (akılda kalıcı ipucu yaz):');lc.forEach(c=>L.push(`- [${c.id}] ${c.en} = ${c.tr} (${failN(c)} farklı günde bilmedim)`))}
   if($('incReport').checked){L.push('',report())}
   if(ps.length)L.push('','Düzeltme kodu biçimi: {"corrections":[{"id":"…","ok":false,"corrected":"…","explanation":"kısa Türkçe açıklama"}],"cards":[… "deck":"Hatalarım", "pos":"isim|fiil|sıfat|zarf|phrasal verb|kalıp" …]}');
+  if(lc.length)L.push('','İpucu kodu biçimi: {"patch":{"kart-id":{"mn":"akılda kalıcı ipucu","leechAt":gün sayısı}}}');
   return L.join('\n');
 }
 
@@ -911,12 +965,14 @@ $('fSheet').addEventListener('click',e=>{
   else if(b.dataset.fp!==undefined)fl.pos=b.dataset.fp;
   else if(b.dataset.fs){const n=+b.dataset.fs;fl.str=fl.str.includes(n)?fl.str.filter(x=>x!==n):[...fl.str,n]}
   else if(b.dataset.fo)fl.sort=b.dataset.fo;
-  else if(b.id==='fClear'){fl={deck:'',pos:'',str:[],sort:'n'};stF='all'}
+  else if(b.dataset.ffr!==undefined)fl.fr=b.dataset.ffr;
+  else if(b.dataset.flch)fl.lch=!fl.lch;
+  else if(b.id==='fClear'){fl={deck:'',pos:'',str:[],sort:'n',fr:'',lch:false};stF='all'}
   else return;
   saveFl();renderList();
 });
 $('aChips').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(!b)return;const k=b.dataset.rm;
-  if(k==='str')fl.str=[];else if(k==='sort')fl.sort='n';else fl[k]='';saveFl();renderList()});
+  if(k==='str')fl.str=[];else if(k==='sort')fl.sort='n';else if(k==='lch')fl.lch=false;else fl[k]='';saveFl();renderList()});
 $('packBanner').addEventListener('click',()=>{$('packWrap').hidden=!$('packWrap').hidden;renderList()});
 $('packList').addEventListener('click',async e=>{
   const b=e.target.closest('[data-pack]');if(!b||!db)return;
@@ -1068,7 +1124,7 @@ async function makeFB(){
       await b.commit();return true;
     }catch(e){status('Başlangıç kelimeleri yüklenemedi ('+(e&&e.code||e.message||'hata')+').');return false}
   }
-  const FIELDS=['en','tr','ex','exTr','hl','note','deck','n','alt','pos'];
+  const FIELDS=['en','tr','ex','exTr','hl','note','deck','n','alt','pos','mn','leechAt','fr'];
   function parseLoose(txt){
     let s=String(txt||'').replace(/^﻿/,'').replace(/```(?:json)?/gi,'').trim();
     const a=s.search(/[\[{]/),b=Math.max(s.lastIndexOf('}'),s.lastIndexOf(']'));
@@ -1174,7 +1230,8 @@ async function openVideo(id){
   curVid=S.videos.find(v=>v.id===id);if(!curVid)return;
   curLine=-1;selWord='';$('wbar').hidden=true;
   $('pTitle').textContent=curVid.title||curVid.yt;
-  $('lines').innerHTML=curVid.lines.map((l,i)=>`<div class="ln" data-i="${i}"><button class="lt" data-seek="${i}">${fmtT(l.t)}</button><div><p class="len">${esc(l.en).split(/(\s+)/).map(w=>/\S/.test(w)?`<span>${w}</span>`:w).join('')}</p><p class="ltr" hidden>${esc(l.tr)}</p></div><button class="ltb" data-tr="${i}" aria-pressed="false">TR</button></div>`).join('');
+  const VX=vidIndex();
+  $('lines').innerHTML=curVid.lines.map((l,i)=>`<div class="ln" data-i="${i}"><button class="lt" data-seek="${i}">${fmtT(l.t)}</button><div><p class="len">${lineHTML(l.en,VX)}</p><p class="ltr" hidden>${esc(l.tr)}</p></div><button class="ltb" data-tr="${i}" aria-pressed="false">TR</button></div>`).join('');
   show('player');
   await loadYT();
   if(yt){try{yt.destroy()}catch(e){}yt=null}
@@ -1196,12 +1253,30 @@ $('pNext').addEventListener('click',()=>seekLine(curLine+1));
 $('pRep').addEventListener('click',()=>seekLine(Math.max(0,curLine)));
 $('pSpeed').addEventListener('click',()=>{spIdx=(spIdx+1)%SPEEDS.length;$('pSpeed').textContent=SPEEDS[spIdx]+'x';try{yt&&yt.setPlaybackRate(SPEEDS[spIdx])}catch(e){}});
 $('pStop').addEventListener('click',()=>{stopEach=!stopEach;$('pStop').setAttribute('aria-pressed',stopEach);stopAt=stopEach&&curVid&&curVid.lines[curLine+1]?curVid.lines[curLine+1].t-0.12:null});
+/* altyazıda destedeki kelimeleri bul */
+function vidIndex(){
+  const single=new Map(),multi=[];
+  for(const c of S.cards){const ws=headTokens(c.en);if(!ws.length)continue;
+    if(ws.length===1){if(STOP.has(ws[0])||ws[0].length<3)continue;for(const f of forms(ws[0]))if(!single.has(f))single.set(f,c)}
+    else multi.push({fs:ws.map(w=>forms(w)),c});}
+  multi.sort((a,b)=>b.fs.length-a.fs.length);return {single,multi};
+}
+function lineHTML(text,VX){
+  const parts=String(text||'').split(/(\s+)/),wi=[],norm=[];
+  parts.forEach((w,i)=>{if(/\S/.test(w)){wi.push(i);norm.push(w.toLowerCase().replace(/[’]/g,"'").replace(/^[^a-z0-9']+|[^a-z0-9']+$/g,'').replace(/'s$/,''))}});
+  const mark=new Array(parts.length).fill(null);
+  for(const m of VX.multi){const k=m.fs.length;for(let j=0;j+k<=norm.length;j++){let ok=true;for(let x=0;x<k;x++)if(!m.fs[x].has(norm[j+x])){ok=false;break}if(ok)for(let x=0;x<k;x++)if(!mark[wi[j+x]])mark[wi[j+x]]=m.c}}
+  norm.forEach((n,j)=>{if(!mark[wi[j]]&&VX.single.has(n))mark[wi[j]]=VX.single.get(n)});
+  return parts.map((w,i)=>{if(!/\S/.test(w))return w;const c=mark[i];if(!c)return `<span>${esc(w)}</span>`;const n=strOf(c);return `<span class="kw" data-c="${esc(c.id)}" style="--u:${n?STRC[n]:'#8fb8ff'}">${esc(w)}</span>`}).join('');
+}
 $('lines').addEventListener('click',e=>{
   const s=e.target.closest('[data-seek]');if(s){seekLine(+s.dataset.seek);return}
   const tb=e.target.closest('[data-tr]');if(tb){const p=tb.parentElement.querySelector('.ltr');p.hidden=!p.hidden;tb.setAttribute('aria-pressed',!p.hidden);return}
   const w=e.target.closest('.len span');if(w){
     $('lines').querySelectorAll('.len span.sel').forEach(x=>x.classList.remove('sel'));
-    w.classList.add('sel');selWord=w.textContent.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
+    w.classList.add('sel');
+    if(w.dataset.c){const c=S.cards.find(x=>x.id===w.dataset.c);if(c){selWord='';$('wsel').textContent=c.en+' = '+c.tr;$('wbar').hidden=false;$('wadd').textContent='Destende ✓';$('wadd').disabled=true;return}}
+    selWord=w.textContent.replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g,'');
     $('wsel').textContent=selWord;$('wbar').hidden=!selWord;$('wadd').textContent='Ekle';$('wadd').disabled=false;
   }
 });
